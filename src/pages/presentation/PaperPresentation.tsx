@@ -1,9 +1,9 @@
 import HealthcareHighlights from "@/components/conference/Day1/HealthCareHeighLightsts"
-import PaperPresentationHero from "@/components/conference/paperPresentation/Hero"
-import ImportantNotes from "@/components/conference/paperPresentation/ImportantNotes"
-import ResearchBanner from "@/components/conference/paperPresentation/ResearchBanner"
-import SubmissionGuidelinesSection from "@/components/conference/paperPresentation/SubmissionGuidelines"
-import TimelineSection from "@/components/conference/paperPresentation/TimeLineSection"
+import PaperPresentationHero from "@/components/conference/PaperPresentation/Hero"
+import ImportantNotes from "@/components/conference/PaperPresentation/ImportantNotes"
+import ResearchBanner from "@/components/conference/PaperPresentation/ResearchBanner"
+import SubmissionGuidelinesSection from "@/components/conference/PaperPresentation/SubmissionGuidelines"
+import TimelineSection from "@/components/conference/PaperPresentation/TimeLineSection"
 
 const PaperPresentation: React.FC = () => {
     return (
