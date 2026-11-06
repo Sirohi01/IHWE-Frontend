@@ -264,11 +264,11 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
               animate={{ scale: 1 }}
               transition={{ duration: 7, ease: "easeOut" }}
             >
-              <img 
+              <img
                 loading={current === 0 ? "eager" : "lazy"}
                 // @ts-ignore
                 fetchpriority={current === 0 ? "high" : "auto"}
-                decoding="async" 
+                decoding="async"
                 src={getImageUrl(slides[current].image)}
                 alt={slides[current].title}
                 className="w-full h-full object-cover"
@@ -292,7 +292,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-4xl mt-0 translate-y-0 md:-translate-y-8"
             >
-              <motion.div
+              {slides[current].subtitle?.trim() && <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2, duration: 0.8 }}
@@ -311,7 +311,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
                   <Sparkles size={12} className="text-[#FF4400] filter drop-shadow-[0_0_8px_rgba(0,0,0,0.9)]" />
                   {slides[current].subtitle}
                 </span>
-              </motion.div>
+              </motion.div>}
 
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
@@ -373,7 +373,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
                 transition={{ delay: 0.5, duration: 0.9 }}
                 className="flex flex-wrap flex-col sm:flex-row gap-3 items-start sm:items-center w-full sm:w-auto"
               >
-                {slides[current].button1Name && (
+                {slides[current].button1Name?.trim() && (
                   <div style={{ position: 'relative', display: 'inline-block' }} className="w-[75%] max-w-[280px] sm:max-w-none sm:w-auto">
                     {/* Enhanced Gold Sparkles */}
                     <Sparkle style={{ top: '-15px', left: '10%', animationDelay: '0s' }} />
@@ -424,7 +424,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
                   </div>
                 )}
 
-                {slides[current].button3Name && (
+                {slides[current].button3Name?.trim() && (
                   <div style={{ position: 'relative', display: 'inline-block' }} className="w-[75%] max-w-[280px] sm:max-w-none sm:w-auto">
                     {/* Enhanced Blue Sparkles */}
                     <Sparkle color="#60a5fa" style={{ top: '-15px', left: '20%', animationDelay: '0.2s' }} />
@@ -462,7 +462,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
                   </div>
                 )}
 
-                {slides[current].button2Name && (
+                {slides[current].button2Name?.trim() && (
                   <div style={{ position: 'relative', display: 'inline-block' }} className="w-[75%] max-w-[280px] sm:max-w-none sm:w-auto">
                     {/* Enhanced Green Sparkles */}
                     <Sparkle color="#4ade80" style={{ top: '-15px', right: '20%', animationDelay: '0.4s' }} />
