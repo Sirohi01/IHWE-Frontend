@@ -794,11 +794,13 @@ const BookAStand = () => {
                 }
                 const registrationDbId = regRes.data._id;
 
-                // Step 2: Create Razorpay order on backend (gets a proper order_id)
+                // Step 2: Create Razorpay order on backend (amount is derived server-side from registration)
                 const orderRes = await fetch(`${API_URL}/payment/create-order/${registrationDbId}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ amount: gatewayAmount })
+                    body: JSON.stringify({
+                        installmentNumber: formData.balanceAmount === 0 ? undefined : 1
+                    })
                 });
                 const orderData = await orderRes.json();
                 if (!orderData.success) {
@@ -825,7 +827,6 @@ const BookAStand = () => {
                                     razorpay_payment_id: response.razorpay_payment_id,
                                     razorpay_signature: response.razorpay_signature,
                                     registrationId: registrationDbId,
-                                    amountPaid: finalAmount,
                                     paymentType: formData.balanceAmount === 0 ? 'full' : 'installment',
                                 })
                             });

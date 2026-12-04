@@ -13,6 +13,7 @@
     "hero-preload": "node scripts/generate-hero-preload.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "start": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "test:watch": "vitest"
   },

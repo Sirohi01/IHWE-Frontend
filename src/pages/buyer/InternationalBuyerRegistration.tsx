@@ -492,16 +492,33 @@ const InternationalBuyerRegistration = () => {
         const razorpayLoaded = await loadRazorpayScript();
         if (!razorpayLoaded) { toast.error("Failed to load payment gateway."); return; }
         const gatewayPrice = Math.round(tempSelectedPackage.price * 1.025);
+        let orderData: any = null;
+        try {
+            const orderResp = await fetch(`${SERVER_URL}/api/buyer-registration/create-order`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ amount: gatewayPrice, currency: "USD" })
+            });
+            orderData = await orderResp.json();
+            if (!orderData?.success || !orderData?.order?.id) {
+                toast.error(orderData?.message || "Failed to create payment order.");
+                return;
+            }
+        } catch {
+            toast.error("Failed to initialize payment order.");
+            return;
+        }
         const options = {
             key: import.meta.env.VITE_RAZORPAY_KEY_ID || "",
-            amount: gatewayPrice * 100,
-            currency: "USD",
+            amount: orderData.order.amount,
+            currency: orderData.order.currency || "USD",
+            order_id: orderData.order.id,
             name: "IHWE 2026",
             description: `${tempSelectedPackage.name} Registration`,
             handler: async (response: any) => {
                 setFormData(prev => ({ ...prev, registrationCategory: tempSelectedPackage.name, registrationFee: `$${tempSelectedPackage.price}`, transactionId: response.razorpay_payment_id }));
                 setShowTermsModal(false); setShowPaymentConfirmModal(false);
-                await submitFinal(response.razorpay_payment_id);
+                await submitFinal(response.razorpay_payment_id, response.razorpay_order_id, response.razorpay_signature);
             },
             prefill: { name: formData.primaryContact.fullName, email: formData.primaryContact.emailId, contact: formData.primaryContact.mobileNumber },
             theme: { color: "#23471d" }
@@ -510,7 +527,7 @@ const InternationalBuyerRegistration = () => {
         razorpay.open();
     };
 
-    const submitFinal = async (transactionId: string) => {
+    const submitFinal = async (transactionId: string, razorpayOrderId?: string, razorpaySignature?: string) => {
         setIsSubmitting(true);
         try {
             const finalFormData = new FormData();
@@ -522,7 +539,9 @@ const InternationalBuyerRegistration = () => {
             Object.keys(files).forEach(key => { if (files[key]) finalFormData.append(key, files[key] as File); });
             if (transactionId) {
                 finalFormData.append('transactionId', transactionId);
-                finalFormData.append('paymentStatus', 'Completed');
+                if (razorpayOrderId) finalFormData.append('razorpayOrderId', razorpayOrderId);
+                if (razorpaySignature) finalFormData.append('razorpaySignature', razorpaySignature);
+                finalFormData.append('paymentStatus', razorpaySignature ? 'Completed' : 'Pending');
             }
             const res = await internationalBuyerApi.submit(finalFormData);
             if (res.success) { setSubmitted(true); window.scrollTo({ top: 0, behavior: "smooth" }); }

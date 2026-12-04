@@ -809,23 +809,92 @@ const BuyerRegistration = () => {
             return;
         }
         const gatewayPrice = Math.round(tempSelectedPackage.price * 1.025);
+        const finalBusinessType = formData.businessType.toString().toLowerCase().includes('other') && formData.otherBusinessType
+            ? formData.otherBusinessType
+            : formData.businessType;
+
+        setIsSubmitting(true);
+        let createdRegId = "";
+        let orderData: any = null;
+        try {
+            const regRes = await buyerRegistrationApi.submit({
+                ...formData,
+                businessType: finalBusinessType,
+                registrationCategory: tempSelectedPackage?.name,
+                registrationFee: `₹${tempSelectedPackage?.price}`,
+                paymentStatus: "Pending",
+                consentTerms: true,
+                consentPaymentValid: true,
+                consentMatchedExhibitors: true
+            });
+            if (!regRes?.success || !regRes?.data?._id) {
+                toast.error(regRes?.message || "Failed to initiate registration.");
+                setIsSubmitting(false);
+                return;
+            }
+            createdRegId = regRes.data._id;
+
+            const orderResp = await fetch(`${SERVER_URL}/api/buyer-registration/create-order`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ amount: gatewayPrice })
+            });
+            orderData = await orderResp.json();
+            if (!orderData?.success || !orderData?.order?.id) {
+                toast.error(orderData?.message || "Failed to create payment order.");
+                setIsSubmitting(false);
+                return;
+            }
+        } catch (err) {
+            toast.error("Failed to initialize payment. Please try again.");
+            setIsSubmitting(false);
+            return;
+        }
+        setIsSubmitting(false);
 
         const options = {
             key: import.meta.env.VITE_RAZORPAY_KEY_ID || "",
-            amount: gatewayPrice * 100,
-            currency: "INR",
+            amount: orderData.order.amount,
+            currency: orderData.order.currency || "INR",
+            order_id: orderData.order.id,
             name: "IHWE 2026",
             description: `${tempSelectedPackage.name} Registration (incl. 2.5% gateway fee)`,
             handler: async function (response: any) {
-                setFormData(prev => ({
-                    ...prev,
-                    registrationCategory: tempSelectedPackage.name,
-                    registrationFee: `₹${tempSelectedPackage.price}`,
-                    transactionId: response.razorpay_payment_id
-                }));
-                setShowTermsModal(false);
-                setShowPaymentConfirmModal(false);
-                await submitFinal(response.razorpay_payment_id);
+                setIsSubmitting(true);
+                try {
+                    const verifyResp = await fetch(`${SERVER_URL}/api/buyer-registration/verify-payment`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            regId: createdRegId,
+                            paymentDetails: {
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            }
+                        })
+                    });
+                    const verifyData = await verifyResp.json();
+                    if (!verifyData?.success) {
+                        toast.error(verifyData?.message || "Payment verification failed.");
+                        return;
+                    }
+                    setFormData(prev => ({
+                        ...prev,
+                        registrationCategory: tempSelectedPackage.name,
+                        registrationFee: `₹${tempSelectedPackage.price}`,
+                        transactionId: response.razorpay_payment_id
+                    }));
+                    setShowTermsModal(false);
+                    setShowPaymentConfirmModal(false);
+                    setSubmitted(true);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    toast.success("Registration and payment verified successfully!");
+                } catch (err) {
+                    toast.error("Payment verification error. Please contact support.");
+                } finally {
+                    setIsSubmitting(false);
+                }
             },
             prefill: {
                 name: formData.fullName,

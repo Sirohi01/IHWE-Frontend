@@ -372,7 +372,7 @@ export default function ExhibitorPaymentPage() {
         const { fee: gatewayFee, total: amountWithFee } = calcWithGatewayFee(baseAmount);
 
         try {
-            // 1. Create order on backend (send amount WITH gateway fee)
+            // 1. Create order on backend (amount is derived server-side from registration)
             const orderRes = await fetch(`${API_URL}/payment/create-order/${data._id}`, {
                 method: 'POST',
                 headers: {
@@ -380,7 +380,6 @@ export default function ExhibitorPaymentPage() {
                     Authorization: `Bearer ${token}`
                 },
                 body: JSON.stringify({
-                    amount: amountWithFee,
                     installmentNumber,
                     receiptContact: validReceiptContact
                 })
@@ -431,7 +430,6 @@ export default function ExhibitorPaymentPage() {
                                 razorpay_payment_id: response.razorpay_payment_id,
                                 razorpay_signature: response.razorpay_signature,
                                 registrationId: data._id,
-                                amountPaid: baseAmount,
                                 paymentType: installmentNumber ? `installment_${installmentNumber}` : 'online',
                                 installmentNumber,
                                 receiptContact: validReceiptContact
