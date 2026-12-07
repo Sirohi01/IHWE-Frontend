@@ -3,6 +3,7 @@ import { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Printer, FileText, Receipt } from 'lucide-react';
 import { SERVER_URL } from '@/lib/api';
+import { escapeHtml } from '@/utils/sanitizeHtml';
 
 interface InvoicesProps {
     data: any;
@@ -195,7 +196,7 @@ export default function BuyerInvoices({ data, settings, cur, total, paid, balanc
         if (!content) return;
         const win = window.open('', '_blank', 'width=900,height=700');
         if (!win) return;
-        win.document.write(`<!DOCTYPE html><html><head><title>Invoice ${invoiceNo} - ${data.registrationId}</title>
+        win.document.write(`<!DOCTYPE html><html><head><title>Invoice ${escapeHtml(invoiceNo)} - ${escapeHtml(data.registrationId)}</title>
         <style>
             * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             body { font-family: Arial, sans-serif; font-size: 11px; color: #000; background: #fff; }

@@ -5,6 +5,7 @@ import {
   ShieldCheck, Printer
 } from "lucide-react";
 import { policyApi } from "@/lib/api";
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 import termBanner from "@/assets/termPage.webp";
 import team1Icon from "@/assets/team1.webp";
 import doc22Icon from "@/assets/doc22.webp";
@@ -475,7 +476,7 @@ const TermsOfService: React.FC = () => {
                                      [&_li::before]:content-['•'] [&_li::before]:absolute [&_li::before]:left-0 [&_li::before]:text-slate-900 [&_li::before]:font-black
                                      [&_p]:text-slate-600 [&_p]:leading-[1.6] [&_p]:mb-0 [&>*:not(:last-child)]:mb-4 [&_p]:text-[12.5px] md:[&_p]:text-[12.5.5px]
                                      [&_a]:text-[#115d33] [&_a]:font-semibold [&_a]:underline"
-                                dangerouslySetInnerHTML={{ __html: term.content }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(term.content) }}
                               />
                             </div>
                           </div>

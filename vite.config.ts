@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    allowedHosts: ["ihwe.in", "www.ihwe.in"],
     hmr: {
       overlay: false,
     },

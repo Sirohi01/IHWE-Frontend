@@ -37,7 +37,7 @@ const Login = () => {
     fetchSettings();
   }, []);
 
-  const showAlert = () => {
+  const showAlert = (icon, title, text) => {
     Swal.fire({
       icon: icon,
       title: title,

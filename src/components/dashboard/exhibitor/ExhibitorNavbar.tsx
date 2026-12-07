@@ -88,7 +88,7 @@ export default function ExhibitorNavbar({ logo, data, sidebarOpen, setSidebarOpe
 
         const msg = `Hi, I am ${personName} from ${companyName}. My Exhibitor ID is ${regId}. I have a query regarding IHWE 2026: `;
         const url = `https://wa.me/${cleanPhone.startsWith('91') ? cleanPhone : '91' + cleanPhone}?text=${encodeURIComponent(msg)}`;
-        window.open(url, '_blank');
+        window.open(url, '_blank', 'noopener,noreferrer');
         setActivePhone(null);
     };
 

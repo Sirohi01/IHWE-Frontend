@@ -139,7 +139,7 @@ export default function ExhibitorDocuments({ data, setData }: DocsProps) {
             toast.success('Download started');
         } catch {
             // Fallback to direct link if fetch fails (e.g. CORS)
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
     };
 

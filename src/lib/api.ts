@@ -1,4 +1,3 @@
-import { useAuthStore } from "@/stores/authStore";
 import axios from "axios";
 export interface SidebarItemType {
     _id: string;

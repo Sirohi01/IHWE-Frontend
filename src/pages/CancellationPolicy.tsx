@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { XCircle } from "lucide-react";
 import { policyApi } from "@/lib/api";
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 
 const CancellationPolicy = () => {
   const [policy, setPolicy] = useState<any>(null);
@@ -56,7 +57,7 @@ const CancellationPolicy = () => {
                   [&_p]:mb-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ul]:space-y-2
                   [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol]:space-y-2
                   [&_strong]:font-bold [&_strong]:text-slate-900"
-                dangerouslySetInnerHTML={{ __html: policy.content }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(policy.content) }}
               />
             ) : (
               <div className="text-center py-20 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">

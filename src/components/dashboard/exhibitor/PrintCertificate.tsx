@@ -1,5 +1,6 @@
 import { STATUS_CONFIG } from './types';
 import { SERVER_URL } from '@/lib/api';
+import DOMPurify from 'dompurify';
 
 export function buildPrintHTML(data: any): string {
   if (!data) return '';
@@ -213,7 +214,7 @@ ${receiptSection}
 }
 
 export function openPrintWindow(data: any) {
-  const html = buildPrintHTML(data);
+  const html = DOMPurify.sanitize(buildPrintHTML(data), { WHOLE_DOCUMENT: true, ADD_TAGS: ['style'] });
   const win = window.open('', '_blank', 'width=960,height=750');
   if (!win) return;
   win.document.write(html);

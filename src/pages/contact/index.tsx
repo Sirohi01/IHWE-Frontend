@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { settingsApi, heroBackgroundApi, contactEnquiryApi, verifyApi, SERVER_URL } from "@/lib/api";
 import SectionContainer from "@/components/layout/SectionContainer";
+import { sanitizeHtml, sanitizeMapIframe } from "@/utils/sanitizeHtml";
 import contactBg from "@/assets/contactbg.webp";
 import conbg from "@/assets/conbg.webp";
 import arrowImg from "@/assets/arrow.webp";
@@ -299,7 +300,7 @@ const Contact = () => {
                       {info.isHtml ? (
                         <div 
                           className="text-xs text-black leading-relaxed font-bold"
-                          dangerouslySetInnerHTML={{ __html: info.value }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeHtml(info.value) }}
                         />
                       ) : (
                         info.link ? (
@@ -532,7 +533,7 @@ const Contact = () => {
             <div className="overflow-hidden rounded-2xl shadow-xl border border-white min-h-[420px] flex items-center justify-center bg-white">
               {settings.mapIframe.includes("<iframe") ? (
                 <div
-                  dangerouslySetInnerHTML={{ __html: settings.mapIframe }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeMapIframe(settings.mapIframe) }}
                   className="w-full map-container"
                 />
               ) : (

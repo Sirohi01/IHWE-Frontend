@@ -175,11 +175,11 @@ const BrochureDownloadPopup: React.FC = () => {
       setShowForm(true);
       return;
     }
-    const link = card.link;
+    const link = String(card.link || "").trim();
     if (link.startsWith("tel:") || link.startsWith("mailto:")) {
       window.location.href = link;
-    } else {
-      window.open(link, "_blank");
+    } else if (/^https?:\/\//i.test(link) || (link.startsWith("/") && !link.startsWith("//"))) {
+      window.open(link, "_blank", "noopener,noreferrer");
     }
   };
 

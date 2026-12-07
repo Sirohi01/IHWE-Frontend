@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Calendar, User, ArrowLeft, Tag, ArrowRight, Clock } from "lucide-react";
 import { blogApi, SERVER_URL } from "@/lib/api";
 import SeoHelmet from "@/components/SeoHelmet";
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 
 const BlogDetail = () => {
   const { id } = useParams(); // This is the slug
@@ -162,7 +163,7 @@ const BlogDetail = () => {
                 prose-a:text-blue-600 prose-a:font-semibold prose-a:underline
                 prose-strong:text-slate-900 prose-strong:font-extrabold prose-img:rounded-2xl"
               style={{ color: '#374151' }}
-              dangerouslySetInnerHTML={{ __html: blog.content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(blog.content) }}
             />
             <style>{`
               .prose { font-family: 'Lora', Georgia, serif !important; font-size: 16px; line-height: 1.85; }

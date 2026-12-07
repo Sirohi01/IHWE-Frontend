@@ -341,7 +341,7 @@ const VideoCard = ({ item }: { item: any }) => {
 
   return (
     <div
-      onClick={() => window.open(videoLink, '_blank')}
+      onClick={() => videoLink && (/^https?:\/\//i.test(videoLink) || (videoLink.startsWith('/') && !videoLink.startsWith('//'))) && window.open(videoLink, '_blank', 'noopener,noreferrer')}
       className="relative rounded-2xl overflow-hidden flex-1 min-w-full sm:min-w-[280px] md:min-w-0 h-48 md:h-40 group cursor-pointer shadow-lg"
     >
       <div className="absolute inset-0" style={{ background: bg }}>
@@ -751,7 +751,7 @@ const TestimonialsCarousel = () => {
                   <Sparkle style={{ top: '-8px', left: '40%', animationDelay: '0.4s' }} />
                   <Sparkle style={{ top: '-4px', right: '15%', animationDelay: '0.8s' }} />
                   <button
-                    onClick={() => settings.ctaButton1Path && window.open(settings.ctaButton1Path, '_blank')}
+                    onClick={() => settings.ctaButton1Path && (/^https?:\/\//i.test(settings.ctaButton1Path) || (settings.ctaButton1Path.startsWith('/') && !settings.ctaButton1Path.startsWith('//'))) && window.open(settings.ctaButton1Path, '_blank', 'noopener,noreferrer')}
                     className="golden-btn-premium flex items-center justify-center gap-2 text-[#050A1A] font-black text-[12px] md:text-[10px] w-full px-8 py-3.5 md:px-4 md:py-2 rounded-xl md:rounded-lg transition-all duration-300 whitespace-nowrap hover:scale-[1.02]"
                   >
                     <Store className="w-4 h-4 md:w-3 md:h-3" />

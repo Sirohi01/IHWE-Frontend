@@ -6,6 +6,7 @@ import {
     MapPinned, Clock, Globe, Sparkles, Info
 } from "lucide-react";
 import { heroBackgroundApi, travelAccommodationApi, SERVER_URL } from "@/lib/api";
+import { sanitizeMapIframe } from "@/utils/sanitizeHtml";
 
 import heroImgFallback from "../assets/travel.webp";
 
@@ -94,7 +95,7 @@ const TravelAccommodation = () => {
                         <div className="lg:col-span-7 relative h-[350px] lg:h-auto" data-aos="fade-right">
                             <div className="absolute inset-0 lg:h-full overflow-hidden shadow-xl border border-slate-100 rounded-sm">
                                 {data?.mapIframe ? (
-                                    <div className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full" dangerouslySetInnerHTML={{ __html: data.mapIframe }} />
+                                    <div className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full" dangerouslySetInnerHTML={{ __html: sanitizeMapIframe(data.mapIframe) }} />
                                 ) : (
                                     <iframe
                                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14009.843540849091!2d77.2357397409923!3d28.615945897527517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce328b5a553f7%3A0x795cf6ea0f8b5378!2sPragati%20Maidan%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1772876873909!5m2!1sen!2sin"

@@ -88,7 +88,7 @@ const DelegateRegistration: React.FC = () => {
       }
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_rYjE4Lms78Wn0s',
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID || '',
         amount: res.data.amount,
         currency: "INR",
         name: "IHWE 2026",

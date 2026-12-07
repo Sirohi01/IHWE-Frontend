@@ -364,7 +364,7 @@ const SellerRegistration = () => {
             if (!orderRes.success) throw new Error("Order creation failed");
 
             const options = {
-                key: (import.meta.env.VITE_RAZORPAY_KEY || "rzp_test_placeholder"),
+                key: import.meta.env.VITE_RAZORPAY_KEY_ID || "",
                 amount: orderRes.order.amount,
                 currency: "INR",
                 name: "9th IHWE 2026",

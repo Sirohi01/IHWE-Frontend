@@ -48,14 +48,15 @@ export default function ExhibitorPrintAllInvoicesPage() {
                 const ids = idsParam.split(',');
                 const types = typesParam.split(',');
 
-                if (ids.length !== types.length) {
+                const ALLOWED_TYPES = new Set(['invoice', 'proforma', 'challan']);
+                if (ids.length !== types.length || types.some((t) => !ALLOWED_TYPES.has(t.trim().toLowerCase()))) {
                     setError('Invalid request parameters');
                     return;
                 }
 
                 // Fetch all documents in parallel
                 const docPromises = ids.map((id, idx) =>
-                    fetch(`${API_URL}/exhibitor-auth/documents/${types[idx]}/${id}`, {
+                    fetch(`${API_URL}/exhibitor-auth/documents/${encodeURIComponent(types[idx].trim().toLowerCase())}/${encodeURIComponent(id.trim())}`, {
                         headers: { Authorization: `Bearer ${token}` },
                     }).then(r => r.json())
                 );

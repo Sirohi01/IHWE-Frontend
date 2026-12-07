@@ -50,7 +50,7 @@ export default function BuyerChatTab({ data, inNavbar = false }: Props) {
     // Socket
     useEffect(() => {
         if (!roomId) return;
-        const s = io(SERVER_URL, { transports: ["websocket", "polling"] });
+        const s = io(SERVER_URL, { auth: { token }, transports: ["websocket", "polling"] });
 
         s.on("connect", () => {
             setConnected(true);

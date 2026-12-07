@@ -1,4 +1,5 @@
 import { ReactNode, useState, useEffect } from 'react';
+import { SERVER_URL } from '@/lib/api';
 import {
     AlertCircle,
     ArrowLeft,
@@ -329,7 +330,6 @@ export default function MSMEPMSDocumentsUpload({ data, onBack, onContinue, onUpl
             const uploadedDoc = result?.documents?.find(d => d.documentType === id);
             let docUrl = uploadedDoc?.url || null;
             if (!docUrl && uploadedDoc?.path) {
-                const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:5000';
                 docUrl = uploadedDoc.path.startsWith('http') ? uploadedDoc.path : `${SERVER_URL}${uploadedDoc.path.startsWith('/') ? '' : '/'}${uploadedDoc.path.replace(/\\/g, '/')}`;
             }
             const fetched = describeUploaded(uploadedDoc);

@@ -7,6 +7,7 @@ import {
     CheckCircle2, Target, Presentation, ArrowRightCircle, Map, Calendar
 } from "lucide-react";
 import { featuredServicesApi, serviceDetailApi, SERVER_URL } from "@/lib/api";
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 
 const ICONS_MAP: Record<string, any> = {
     ShieldCheck, Activity, Box, Monitor, Microscope, Leaf, Plane, Beaker,
@@ -126,7 +127,7 @@ const IndustryZoneDetail = () => {
 
                         <h1 className={`leading-tight tracking-tight mb-6 hero-rich-text rich-text-content ${!detail?.h1Heading ? 'text-4xl md:text-5xl lg:text-6xl font-bold text-white' : 'text-white'}`} style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                             {detail?.h1Heading ? (
-                                <span dangerouslySetInnerHTML={{ __html: detail.h1Heading }} />
+                                <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(detail.h1Heading) }} />
                             ) : (
                                 zone.title
                             )}
@@ -153,7 +154,7 @@ const IndustryZoneDetail = () => {
                             >
                                 {detail?.content ? (
                                     <div className="dynamic-service-content prose prose-lg max-w-none text-slate-700 leading-relaxed text-justify">
-                                        <div dangerouslySetInnerHTML={{ __html: detail.content }} />
+                                        <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(detail.content) }} />
                                     </div>
                                 ) : (
                                     <>
@@ -168,7 +169,7 @@ const IndustryZoneDetail = () => {
 
                                         <div className="space-y-6">
                                             <div className="prose prose-lg max-w-none text-slate-600 leading-relaxed space-y-6 text-justify">
-                                                <div dangerouslySetInnerHTML={{ __html: zone.description }} />
+                                                <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(zone.description) }} />
 
                                                 {!zone.description.includes('<p>') && (
                                                     <>

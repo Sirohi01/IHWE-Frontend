@@ -386,7 +386,7 @@ export default function ExhibitorPassesPage() {
         }
 
         const options = {
-            key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_rYjE4Lms78Wn0s',
+            key: import.meta.env.VITE_RAZORPAY_KEY_ID || '',
             amount: reviewData.order.amount,
             currency: 'INR',
             name: '9th IHWE 2026',
@@ -1524,7 +1524,7 @@ export default function ExhibitorPassesPage() {
                             }
 
                             const options = {
-                                key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_rYjE4Lms78Wn0s',
+                                key: import.meta.env.VITE_RAZORPAY_KEY_ID || '',
                                 amount: resData.amount,
                                 currency: 'INR',
                                 name: '9th IHWE 2026',

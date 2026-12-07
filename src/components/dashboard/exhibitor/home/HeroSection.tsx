@@ -5,6 +5,7 @@ import { Sparkles, ArrowRight, ChevronLeft, ChevronRight, Play, Pause } from "lu
 import { cn } from "@/lib/utils";
 import { heroApi, SERVER_URL } from "@/lib/api";
 import SectionContainer from "../../../layout/SectionContainer";
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 
 // Sparkle component for buttons - Enhanced visibility
 const Sparkle = ({ style, color = '#fff176' }: { style?: React.CSSProperties, color?: string }) => (
@@ -328,7 +329,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
                   "--desktop-fs": slides[current].titleFontSize ? `${slides[current].titleFontSize}px` : undefined,
                   textShadow: '0 0 15px rgba(0,0,0,0.8), 0 0 30px rgba(0,0,0,0.6), 0 0 45px rgba(0,0,0,0.4)'
                 }}
-                dangerouslySetInnerHTML={{ __html: slides[current].title }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(slides[current].title) }}
               />
 
               {slides[current].title2 && (
@@ -346,7 +347,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
                     "--desktop-fs": slides[current].title2FontSize ? `${slides[current].title2FontSize}px` : undefined,
                     textShadow: '0 0 15px rgba(0,0,0,0.8), 0 0 30px rgba(0,0,0,0.6), 0 0 45px rgba(0,0,0,0.4)'
                   }}
-                  dangerouslySetInnerHTML={{ __html: slides[current].title2 }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(slides[current].title2) }}
                 />
               )}
 
@@ -364,7 +365,7 @@ const HeroSection = ({ onRegisterVisit, forceNewTab, hideStats }: HeroSectionPro
                   "--desktop-fs-desc": slides[current].descriptionFontSize ? `${slides[current].descriptionFontSize}px` : undefined,
                   textShadow: '0 0 10px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.4)'
                 }}
-                dangerouslySetInnerHTML={{ __html: slides[current].description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(slides[current].description) }}
               />
 
               <motion.div
