@@ -40,9 +40,12 @@ export default function StatCards() {
             const clientId = data?._id;
             if (!clientId) return;
             try {
+                const token = localStorage.getItem('exhibitorToken');
                 const [reqRes, docsRes] = await Promise.all([
                     fetch(`${API_URL}/document-requirements`),
-                    fetch(`${API_URL}/client-documents/${clientId}`)
+                    fetch(`${API_URL}/client-documents/${clientId}`, {
+                        headers: token ? { Authorization: `Bearer ${token}` } : {}
+                    })
                 ]);
                 const reqData = await reqRes.json();
                 const docsData = await docsRes.json();

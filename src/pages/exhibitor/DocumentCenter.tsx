@@ -40,9 +40,12 @@ const DocumentCenter = () => {
     const fetchDocs = async () => {
         if (!clientId) return;
         try {
+            const token = localStorage.getItem('exhibitorToken');
             const [reqRes, docsRes] = await Promise.all([
                 fetch(`${API_URL}/document-requirements`),
-                fetch(`${API_URL}/client-documents/${clientId}`)
+                fetch(`${API_URL}/client-documents/${clientId}`, {
+                    headers: token ? { Authorization: `Bearer ${token}` } : {}
+                })
             ]);
             const reqData = await reqRes.json();
             const docsData = await docsRes.json();
@@ -117,8 +120,10 @@ const DocumentCenter = () => {
         formData.append('category', doc.category === "MSME Related" ? "MSME Related Documents" : "General Documents");
         formData.append('uploaded_by', data?.exhibitorName || 'Exhibitor');
 
+        const token = localStorage.getItem('exhibitorToken');
         const uploadPromise = fetch(`${API_URL}/client-documents/upload`, {
             method: 'POST',
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
             body: formData
         }).then(async (res) => {
             const result = await res.json();
@@ -183,8 +188,10 @@ const DocumentCenter = () => {
             formData.append('category', selectedDoc.category === "MSME Related" ? "MSME Related Documents" : "General Documents");
             formData.append('uploaded_by', data?.exhibitorName || 'Exhibitor');
 
+            const token = localStorage.getItem('exhibitorToken');
             const uploadPromise = fetch(`${API_URL}/client-documents/upload`, {
                 method: 'POST',
+                headers: token ? { Authorization: `Bearer ${token}` } : {},
                 body: formData
             }).then(async (res) => {
                 const result = await res.json();
@@ -231,7 +238,11 @@ const DocumentCenter = () => {
             }).then(async (result) => {
                 if (result.isConfirmed) {
                     try {
-                        await fetch(`${API_URL}/client-documents/${selectedDoc.id}`, { method: 'DELETE' });
+                        const token = localStorage.getItem('exhibitorToken');
+                        await fetch(`${API_URL}/client-documents/${selectedDoc.id}`, {
+                            method: 'DELETE',
+                            headers: token ? { Authorization: `Bearer ${token}` } : {}
+                        });
                         logActivity('Documents', 'Deleted Document', `Document: ${selectedDoc.title}`);
                         await fetchDocs();
                         Swal.fire({ title: 'Deleted!', text: 'Your document has been removed.', icon: 'success', confirmButtonColor: '#f0730d' });

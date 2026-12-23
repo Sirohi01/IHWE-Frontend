@@ -72,6 +72,7 @@ export default function ExhibitorDocuments({ data, setData }: DocsProps) {
             fd.append('file', file);
             const res = await fetch(`${API_URL}/exhibitor-registration/${data._id}/special-docs`, {
                 method: 'POST',
+                headers: { Authorization: `Bearer ${localStorage.getItem('exhibitorToken')}` },
                 body: fd
             });
             const result = await res.json();
@@ -93,7 +94,8 @@ export default function ExhibitorDocuments({ data, setData }: DocsProps) {
         if (!confirm('Are you sure you want to delete this document?')) return;
         try {
             const res = await fetch(`${API_URL}/exhibitor-registration/${data._id}/special-docs/${docId}`, {
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: { Authorization: `Bearer ${localStorage.getItem('exhibitorToken')}` }
             });
             const result = await res.json();
             if (result.success) {

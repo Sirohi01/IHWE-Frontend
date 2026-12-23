@@ -177,9 +177,12 @@ export default function DashboardBottom({ onViewPayment, onViewDocuments, onView
 
         const clientId = data?._id;
         if (clientId) {
+          const token = localStorage.getItem('exhibitorToken');
           const [reqRes, docsRes] = await Promise.all([
             fetch(`${API_URL}/document-requirements`),
-            fetch(`${API_URL}/client-documents/${clientId}`)
+            fetch(`${API_URL}/client-documents/${clientId}`, {
+              headers: token ? { Authorization: `Bearer ${token}` } : {}
+            })
           ]);
           const reqData = await reqRes.json();
           const docsData = await docsRes.json();
