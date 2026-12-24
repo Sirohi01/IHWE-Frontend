@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { seoApi, SERVER_URL } from '@/lib/api';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 interface SeoData {
     metaTitle?: string;
@@ -24,6 +25,7 @@ interface GlobalScripts {
 }
 
 const SeoHelmet = ({ data }: { data?: SeoData }) => {
+    const eventInfo = useEventInfo();
     const location = useLocation();
     const [seoData, setSeoData] = useState<SeoData | null>(null);
     const [globalScripts, setGlobalScripts] = useState<GlobalScripts | null>(null);
@@ -59,7 +61,7 @@ const SeoHelmet = ({ data }: { data?: SeoData }) => {
 
 
     const defaultSeo: SeoData = {
-        metaTitle: "Global Health Connect | International Health & Wellness Expo 2026",
+        metaTitle: `Global Health Connect | International Health & Wellness Expo ${eventInfo.year}`,
         metaDescription: "Global Health Connect - Connecting Healthcare Globally. A global platform for healthcare innovation, wellness solutions and medical excellence.",
         metaKeywords: "health, wellness, expo, medical, innovation",
         ogImage: "/favicon-32x32.png",

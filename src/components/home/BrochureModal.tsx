@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, FileText, Send, Share2 } from 'lucide-react';
 import bannerImg from '../../assets/banner2.png';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 interface BrochureModalProps {
   isOpen: boolean;
@@ -9,6 +10,7 @@ interface BrochureModalProps {
 }
 
 const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose }) => {
+  const eventInfo = useEventInfo();
   return (
     <AnimatePresence>
       {isOpen && (
@@ -44,7 +46,7 @@ const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose }) => {
             {/* Banner Image Container */}
             <div className="relative h-56 md:h-64 overflow-hidden">
               <img loading="lazy" decoding="async" src={bannerImg} 
-                alt="IHWE 2026 Brochure" 
+                alt={`IHWE ${eventInfo.year} Brochure`} 
                 className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -55,7 +57,7 @@ const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose }) => {
                   <span className="text-[#f5c842] font-black text-[12px] uppercase tracking-wider">Exclusive Content</span>
                 </div>
                 <h3 className="text-white font-black text-2xl leading-tight">
-                  IHWE 2026 <br /> 
+                  IHWE {eventInfo.year} <br /> 
                   <span className="text-[#a4c639]">Official Brochure</span>
                 </h3>
               </div>
@@ -64,7 +66,7 @@ const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose }) => {
             {/* Content & Buttons */}
             <div className="p-8 bg-white">
               <p className="text-slate-600 text-[14px] leading-relaxed mb-8">
-                Get comprehensive insights into the 9th International Health & Wellness Expo. Download our official brochure to explore exhibition categories, industry zones, and partnership opportunities.
+                Get comprehensive insights into the {eventInfo.edition} International Health & Wellness Expo. Download our official brochure to explore exhibition categories, industry zones, and partnership opportunities.
               </p>
 
               <div className="flex flex-col gap-3">

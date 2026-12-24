@@ -37,10 +37,10 @@ const EventOverview: React.FC<EventOverviewProps> = ({ eventOverviewData }) => {
                 A Global Platform Connecting Healthcare  Wellness & Business Opportunities
               </h2>
               <p className="text-gray-900 text-sm leading-[1.6] mb-3 text-justify strip-editor-bg" style={{ fontFamily: "'Inter', sans-serif", textAlign: 'justify' }}>
-                The International Health & Wellness Expo (IHWE) 2026 is a globally positioned B2B healthcare and wellness exhibition in India, designed to bring together the entire ecosystem of healthcare, AYUSH, wellness, nutrition, medical technology, and preventive healthcare under one integrated platform.
+                The International Health & Wellness Expo (IHWE) {eventInfo.year} is a globally positioned B2B healthcare and wellness exhibition in India, designed to bring together the entire ecosystem of healthcare, AYUSH, wellness, nutrition, medical technology, and preventive healthcare under one integrated platform.
               </p>
               <p className="text-gray-900 text-sm leading-[1.6] mb-3 text-justify strip-editor-bg" style={{ fontFamily: "'Inter', sans-serif", textAlign: 'justify' }}>
-                Now in its 9th Edition, IHWE has evolved into a comprehensive business, knowledge, and networking platform, attracting exhibitors, buyers, healthcare professionals, startups, and international delegates from across India and global markets.
+                Now in its {eventInfo.edition} Edition, IHWE has evolved into a comprehensive business, knowledge, and networking platform, attracting exhibitors, buyers, healthcare professionals, startups, and international delegates from across India and global markets.
               </p>
               <p className="text-gray-900 text-sm leading-[1.6] text-justify strip-editor-bg" style={{ fontFamily: "'Inter', sans-serif", textAlign: 'justify' }}>
                 Scheduled from {eventInfo.ordinalDate} at Pragati Maidan, New Delhi, the expo is strategically designed to enable business growth, industry collaboration, and global trade opportunities in one high-impact environment.

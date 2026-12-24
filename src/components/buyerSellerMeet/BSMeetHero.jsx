@@ -136,12 +136,12 @@ const BSMeetHero = () => {
                     {/* LEFT CONTENT */}
                     <div className="w-full md:w-[60%] lg:w-[50%] flex flex-col items-center md:items-start text-center md:text-left">
                         <h2 className="text-2xl md:text-4xl mt-4 font-bold text-green-900 leading-tight">
-                            IHWE 2026
+                            IHWE {eventInfo.year}
 
                         </h2>
                         <h2 className="text-3xl md:text-6xl font-extrabold text-green-900 leading-tight mt-1">
                             BUYER–SELLER <br />
-                            <span style={{ color: '#739b20' }}>MEET 2026</span>
+                            <span style={{ color: '#739b20' }}>MEET {eventInfo.year}</span>
                         </h2>
 
                         <p className="mt-4 text-sm md:text-xl text-green-800 font-bold uppercase tracking-tight max-w-lg">
@@ -150,7 +150,7 @@ const BSMeetHero = () => {
                         </p>
 
                         <p className="mt-4 text-gray-700 text-sm md:text-base leading-relaxed max-w-xl font-medium">
-                            International Health & Wellness Expo 2026 brings a curated B2B networking platform where manufacturers, brands,
+                            International Health & Wellness Expo {eventInfo.year} brings a curated B2B networking platform where manufacturers, brands,
                             distributors and institutional buyers meet for meaningful collaborations, market expansion and faster deal closures.
                         </p>
 

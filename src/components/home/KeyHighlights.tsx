@@ -1,5 +1,6 @@
 import { Cpu, Rocket, Users, Globe, Lightbulb, MessageSquare, Wifi, Monitor, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const highlights = [
   { icon: Globe, title: "Global Medical Summit", desc: "World-class keynotes from international healthcare leaders" },
@@ -35,6 +36,7 @@ const cardVariants: any = {
 };
 
 const KeyHighlights = () => {
+  const eventInfo = useEventInfo();
   return (
     <section className="py-24 lg:py-32 bg-white relative overflow-hidden">
       {/* Visual Accents */}
@@ -61,7 +63,7 @@ const KeyHighlights = () => {
             className="text-2xl md:text-3xl lg:text-4xl font-inter text-slate-900 mb-6 leading-tight"
           >
             What Awaits You at <br />
-            <span className="text-[#d26019]">IHWE 2026</span>
+            <span className="text-[#d26019]">IHWE {eventInfo.year}</span>
           </motion.h2>
 
           <motion.p

@@ -9,8 +9,10 @@ import {
 import SectionContainer from "@/components/layout/SectionContainer";
 import TopImage from "@/assets/privacyPolicy/topImage.webp";
 import middleimage from "@/assets/privacyPolicy/middleImage.png";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const PrivacyPolicies = () => {
+  const eventInfo = useEventInfo();
   const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-white font-inter text-[#0b1a3a]">
@@ -90,7 +92,7 @@ const PrivacyPolicies = () => {
             {[
               {
                 icon: Calendar,
-                text: <>9th Edition of <br className="print:hidden" />International Health & <br className="print:hidden" />Wellness Expo 2026 <br className="print:hidden" />(IHWE – Global Edition) & <br className="print:hidden" />Associated Programs</>
+                text: <>{eventInfo.edition} Edition of <br className="print:hidden" />International Health & <br className="print:hidden" />Wellness Expo {eventInfo.year} <br className="print:hidden" />(IHWE – Global Edition) & <br className="print:hidden" />Associated Programs</>
               },
               {
                 icon: Users,

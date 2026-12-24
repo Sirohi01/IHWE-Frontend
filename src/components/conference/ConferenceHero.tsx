@@ -4,9 +4,11 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Mic } from "lucide-react";
 import amanImage from "../../assets/confrenehero/newheroconfrerceimage.webp";
 import arogyaLogo from "../../assets/arogyasangostilogo/compressed_arogyasangosti.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const ConferenceHero: React.FC = () => {
   const darkYellow = "#C9A227";
+  const eventInfo = useEventInfo();
   return (
     <section className="relative w-full flex items-center overflow-hidden font-sans aspect-[0.75/1] sm:aspect-[16/9] md:aspect-[21/9] lg:aspect-[16/7] min-h-[380px] md:min-h-[420px] lg:min-h-[480px]" style={{ backgroundColor: "#caf0f8" }}>
 
@@ -93,7 +95,7 @@ const ConferenceHero: React.FC = () => {
             style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif", fontWeight: 400, marginTop: '20px' }}
           >
             <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#4E9F3D] animate-pulse" />
-            IHWE CONFERENCE 2026
+            IHWE CONFERENCE {eventInfo.year}
           </motion.div>
 
 

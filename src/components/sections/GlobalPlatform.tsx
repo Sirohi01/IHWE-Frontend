@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { globalPlatformApi, SERVER_URL } from '@/lib/api';
 import SectionContainer from '../layout/SectionContainer';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 interface PlatformData {
   subheading: string;
@@ -13,6 +14,7 @@ interface PlatformData {
 }
 
 const GlobalPlatform: React.FC = () => {
+  const eventInfo = useEventInfo();
   const [data, setData] = useState<PlatformData | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -98,7 +100,7 @@ const GlobalPlatform: React.FC = () => {
                 <div className="absolute top-0 left-0 h-full w-[4px] bg-[#23471d]" />
               </div>
 
-              {/* 9th Edition badge */}
+              {/* Edition badge */}
               <div
                 className="absolute z-20 flex flex-col items-center justify-center text-center"
                 style={{
@@ -117,7 +119,7 @@ const GlobalPlatform: React.FC = () => {
                   fontWeight: 900,
                   fontSize: '24px',
                   lineHeight: 1,
-                }}>9th</span>
+                }}>{eventInfo.edition}</span>
                 <span style={{
                   color: '#ffe0c8',
                   fontFamily: "'Inter', sans-serif",

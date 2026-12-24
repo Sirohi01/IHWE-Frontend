@@ -85,7 +85,7 @@ const AwardsHero = () => {
                 <Star className="w-5 h-5" style={{ color: greenColor }} />
                 <div className="flex flex-col">
                   <span className="font-bold text-[13px] uppercase" style={{ color: navyColor }}>HOSTED AT</span>
-                  <span className="text-gray-800 font-bold text-[10px] uppercase">IHWE 2026</span>
+                  <span className="text-gray-800 font-bold text-[10px] uppercase">IHWE {eventInfo.year}</span>
                 </div>
               </div>
             </div>

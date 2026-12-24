@@ -139,7 +139,7 @@ const BrochureDownloadPopup: React.FC = () => {
         const social = await socialMediaApi.get();
         if (social?.whatsappNumber) {
           const cleanNumber = social.whatsappNumber.replace(/\D/g, "");
-          const msg = encodeURIComponent(social.whatsappMessage || "Hello! I would like to know more about IHWE 2026.");
+          const msg = encodeURIComponent(social.whatsappMessage || `Hello! I would like to know more about IHWE ${eventInfo.year}.`);
           setWhatsappUrl(`https://wa.me/${cleanNumber}?text=${msg}`);
         }
       } catch (error) { }
@@ -320,7 +320,7 @@ const BrochureDownloadPopup: React.FC = () => {
                           How Would You Like to <span className="text-emerald-600">Participate?</span>
                         </h3>
                         <p className="text-[9px] md:text-[9.5px] text-slate-500 font-semibold mt-0.5 uppercase">
-                          Choose your category and start your journey with IHWE 2026
+                          Choose your category and start your journey with IHWE {eventInfo.year}
                         </p>
                       </motion.div>
 

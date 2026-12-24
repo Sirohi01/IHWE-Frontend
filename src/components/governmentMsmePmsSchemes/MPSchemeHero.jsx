@@ -115,7 +115,7 @@ const MPSchemeHero = ({ onApplyClick }) => {
 
                     {/* Summary Paragraph */}
                     <p className="text-sm text-gray-800 leading-[1.6] w-full max-w-[480px] mb-6 font-normal">
-                        Exhibit at International Health & Wellness Expo 2026 with financial support from Ministry of MSME, Government of India.
+                        Exhibit at International Health & Wellness Expo {eventInfo.year} with financial support from Ministry of MSME, Government of India.
                     </p>
 
                     {/* Bottom Features Bar - Collapses from row to grid on mobile */}

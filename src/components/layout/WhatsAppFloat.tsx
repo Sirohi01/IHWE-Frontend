@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { socialMediaApi, analyticsApi } from "@/lib/api";
 import CallFloat from "./CallFloat";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const WhatsAppFloat: React.FC = () => {
+    const eventInfo = useEventInfo();
     const [phoneNumber, setPhoneNumber] = useState("1234567890");
-    const [message, setMessage] = useState("Hello! I would like to know more about the International Health & Wellness Expo 2026.");
+    const [message, setMessage] = useState(`Hello! I would like to know more about the International Health & Wellness Expo ${eventInfo.year}.`);
 
     useEffect(() => {
         const fetchSocialData = async () => {

@@ -1,8 +1,11 @@
 import NominationHero from "./NominationHero";
 import NominationForm from "./NominationForm";
 import NominationSidebar from "./NominationSidebar";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
-const NominationFormPage = () => (
+const NominationFormPage = () => {
+  const eventInfo = useEventInfo();
+  return (
   <div className="min-h-screen bg-[#f4f7f9]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
 
     {/* Hero */}
@@ -30,11 +33,12 @@ const NominationFormPage = () => (
     {/* Footer strip */}
     <div className="border-t border-slate-200 py-6 text-center">
       <p className="text-slate-400 text-[11px] font-semibold uppercase tracking-widest">
-        9th IHWE • Namo Gange Global Health Excellence Awards 2026
+        {eventInfo.edition} IHWE • Namo Gange Global Health Excellence Awards {eventInfo.year}
       </p>
     </div>
 
   </div>
-);
+  );
+};
 
 export default NominationFormPage;

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { API_URL, socialMediaApi, settingsApi, analyticsApi, SERVER_URL } from '../../lib/api';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 import {
   Trophy, Zap, Users, Mic2, BadgeCheck, UserCheck,
@@ -171,6 +172,7 @@ const StatCounter = ({ value }: { value: string }) => {
 };
 
 const SponsorshipSection = () => {
+  const eventInfo = useEventInfo();
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -196,7 +198,7 @@ const SponsorshipSection = () => {
 
   // Dynamic Contact Data
   const [whatsappNumber, setWhatsappNumber] = useState("919654900525");
-  const [whatsappMsg, setWhatsappMsg] = useState("Hello! I am interested in Sponsorship opportunities for IHWE 2026.");
+  const [whatsappMsg, setWhatsappMsg] = useState(`Hello! I am interested in Sponsorship opportunities for IHWE ${eventInfo.year}.`);
   const [contactPhone, setContactPhone] = useState("+91 9654900525");
   const [brochureUrl, setBrochureUrl] = useState("/pdf.pdf");
 
@@ -401,7 +403,7 @@ const SponsorshipSection = () => {
               </p>
 
               <div className="text-slate-700 text-[12.5px] font-medium leading-relaxed text-left">
-                <span className="block lg:whitespace-nowrap">Partner with International Health & Wellness Expo 2026 and</span>
+                <span className="block lg:whitespace-nowrap">Partner with International Health & Wellness Expo {eventInfo.year} and</span>
                 <span className="block lg:whitespace-nowrap">unlock premium visibility, strategic connections and unmatched</span>
                 <span className="block lg:whitespace-nowrap">business opportunities with industry leaders and decision-makers.</span>
               </div>
@@ -588,7 +590,7 @@ const SponsorshipSection = () => {
                       ELEVATE YOUR BRAND PRESENCE
                     </h3>
                     <h3 className="text-[#c5dfa0] font-extrabold text-lg xl:text-xl leading-tight mt-0.5">
-                      AT IHWE 2026
+                      AT IHWE {eventInfo.year}
                     </h3>
                   </div>
 

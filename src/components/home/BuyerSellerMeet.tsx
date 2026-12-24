@@ -197,7 +197,7 @@ const BuyerSellerMeet = () => {
               <div className="text-[#001439]">BUYER-SELLER</div>
               <div>
                 <span className="text-[#519a27]">MEET</span>{' '}
-                <span className="text-[#001439]">2026</span>
+                <span className="text-[#001439]">{eventInfo.year}</span>
               </div>
             </h1>
 

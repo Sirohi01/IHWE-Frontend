@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { API_URL } from "@/lib/api";
 import { CheckCircle, XCircle, Loader2, User, Building2, Phone, Mail, MapPin, Calendar, Tag, Globe, QrCode, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 interface Visitor {
   registrationId: string;
@@ -42,6 +43,7 @@ const Field = ({ icon: Icon, label, value }: { icon: any; label: string; value?:
 };
 
 const VisitorScan = () => {
+  const eventInfo = useEventInfo();
   const [searchParams] = useSearchParams();
   const registrationId = searchParams.get("id");
   const [visitor, setVisitor] = useState<Visitor | null>(null);
@@ -241,7 +243,7 @@ const VisitorScan = () => {
             <div className="flex items-center gap-3 opacity-60 mb-2">
               <QrCode className="w-8 h-8 text-gray-800" />
               <div className="text-left">
-                <p className="text-xs font-black text-gray-800 uppercase tracking-wider">9th IHWE 2026</p>
+                <p className="text-xs font-black text-gray-800 uppercase tracking-wider">{eventInfo.edition} IHWE {eventInfo.year}</p>
                 <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mt-0.5">Hall 12, Pragati Maidan</p>
               </div>
             </div>

@@ -43,6 +43,7 @@ import PaymentProcessingModal from '@/components/PaymentProcessingModal';
 import SectionContainer from "@/components/layout/SectionContainer";
 import BookAStandHero from "@/components/book-a-stand/BookAStandHero";
 import BookAStandBanner from "@/components/book-a-stand/BookAStandBanner";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const loadScript = (src: string) => {
     return new Promise((resolve) => {
@@ -199,6 +200,7 @@ const initialFormData = {
 };
 
 const BookAStand = () => {
+    const eventInfo = useEventInfo();
     const [submitted, setSubmitted] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [paymentModal, setPaymentModal] = useState<{ status: 'processing' | 'success' | 'failed' } | null>(null);
@@ -965,7 +967,7 @@ const BookAStand = () => {
                 </div>
 
                 <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30 text-[9px] uppercase tracking-[0.5em] font-medium text-center">
-                    IHWE 2026 • 9th Edition • Global Wellness Sourcing
+                    IHWE {eventInfo.year} • {eventInfo.edition} Edition • Global Wellness Sourcing
                 </div>
             </div>
         );
@@ -989,13 +991,13 @@ const BookAStand = () => {
                     {/* Left Side */}
                     <div className="flex-1 flex flex-col justify-between">
                         <div>
-                            <p className="text-gray-900 text-xl font-medium mb-1">9th Edition of</p>
+                            <p className="text-gray-900 text-xl font-medium mb-1">{eventInfo.edition} Edition of</p>
                             <h2 className="text-[#1a4d1a] text-2xl font-semibold leading-snug mb-2">
-                                International Health & Wellness Expo 2026<br />(IHWE Global Edition)
+                                International Health & Wellness Expo {eventInfo.year}<br />(IHWE Global Edition)
                             </h2>
                             <div className="w-8 h-[3px] bg-[#4a8f2f] rounded mb-4" />
                             <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                Step into IHWE 2026, a leading global platform uniting healthcare, wellness, AYUSH,
+                                Step into IHWE {eventInfo.year}, a leading global platform uniting healthcare, wellness, AYUSH,
                                 organic, and sustainable industries under one roof. Whether you are a visitor
                                 discovering innovations or a corporate buyer seeking meaningful business
                                 connections, IHWE offers a high-value, curated experience with India's most
@@ -1146,7 +1148,7 @@ const BookAStand = () => {
                                                     {exhibitorType === 'domestic' ? 'Domestic Exhibitor Registration' : 'International Exhibitor Registration'}
                                                 </h2>
                                                 <p className="text-xs text-[#a8d060] uppercase tracking-[0.3em] font-semibold mb-1">
-                                                    9th Edition of International Health & Wellness Expo 2026 (IHWE Global Edition)
+                                                    {eventInfo.edition} Edition of International Health & Wellness Expo {eventInfo.year} (IHWE Global Edition)
                                                 </p>
                                             </div>
                                             <ShieldCheck className="text-[#a8d060]" size={22} />

@@ -50,7 +50,7 @@ const NominationHero = () => {
               {/* <h1 className="text-[35px] md:text-[50px] font-black leading-[1.05] tracking-tight flex flex-col">
                 <span className="text-[#0a2e5c]">NAMO GANGE</span>
                 <span className="text-[#008d48]">GLOBAL HEALTH</span>
-                <span className="text-[#0a2e5c]">EXCELLENCE AWARDS 2026</span>
+                <span className="text-[#0a2e5c]">EXCELLENCE AWARDS {eventInfo.year}</span>
               </h1> */}
               <p className="text-[#555] text-[16px] md:text-[19px] font-semibold tracking-tight mt-4">
                 Honouring Excellence in Healthcare, Wellness & Innovation
@@ -83,7 +83,7 @@ const NominationHero = () => {
                 <Star className="w-5 h-5" style={{ color: greenColor }} />
                 <div className="flex flex-col">
                   <span className="font-bold text-[13px] uppercase" style={{ color: navyColor }}>HOSTED AT</span>
-                  <span className="text-gray-800 font-bold text-[10px] uppercase">IHWE 2026</span>
+                  <span className="text-gray-800 font-bold text-[10px] uppercase">IHWE {eventInfo.year}</span>
                 </div>
               </div>
             </div>

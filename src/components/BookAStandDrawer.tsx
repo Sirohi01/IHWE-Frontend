@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 interface BookAStandDrawerProps {
   open: boolean;
@@ -20,6 +21,7 @@ const sectors = [
 ];
 
 const BookAStandDrawer = ({ open, onClose }: BookAStandDrawerProps) => {
+  const eventInfo = useEventInfo();
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -256,7 +258,7 @@ const BookAStandDrawer = ({ open, onClose }: BookAStandDrawerProps) => {
                     <label className="flex items-start gap-3 cursor-pointer group">
                       <Checkbox required className="mt-1 rounded-none data-[state=checked]:bg-[#23471d] data-[state=checked]:border-[#23471d]" />
                       <span className="text-[11px] text-slate-500 leading-normal font-medium">
-                        I agree to the <span className="text-[#23471d] font-bold hover:underline cursor-pointer">Terms & Conditions</span> of IHWE 2026.
+                        I agree to the <span className="text-[#23471d] font-bold hover:underline cursor-pointer">Terms & Conditions</span> of IHWE {eventInfo.year}.
                       </span>
                     </label>
                   </div>

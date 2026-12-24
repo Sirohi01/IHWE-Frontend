@@ -10,8 +10,10 @@ import { Button } from "@/components/ui/button";
 import BuyerRegistration from "./buyer/BuyerRegistration";
 import InternationalBuyerRegistration from "./buyer/InternationalBuyerRegistration";
 import SectionContainer from "@/components/layout/SectionContainer";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const BuyerLanding = () => {
+    const eventInfo = useEventInfo();
     const isComingSoon = false;
     const [heroData, setHeroData] = useState<any>(null);
     const navigate = useNavigate();
@@ -101,7 +103,7 @@ const BuyerLanding = () => {
                 </div>
 
                 <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30 text-[9px] uppercase tracking-[0.5em] font-medium text-center">
-                    IHWE 2026 • 9th Edition • Global Wellness Sourcing
+                    IHWE {eventInfo.year} • {eventInfo.edition} Edition • Global Wellness Sourcing
                 </div>
             </div>
         );

@@ -4,8 +4,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { settingsApi, analyticsApi } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const Topbar = () => {
+  const eventInfo = useEventInfo();
   const [settings, setSettings] = useState<any>(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
@@ -26,8 +28,8 @@ const Topbar = () => {
 
   const topbarEmails = settings?.emails?.filter((e: any) => e.forTopbar) || [{ email: "info@healthwellnessexpo.com" }];
   const topbarPhones = settings?.phones?.filter((p: any) => p.forTopbar) || [{ phone: "+1 (234) 567-890" }];
-  const marqueeText = settings?.marqueeText || "Registration Open for Global Health Connect 2026 Dubai! • Secure your Booth Today • 150+ Speakers confirmed • Early Bird discount ending soon! • Join 8,000+ Professionals from 25+ Countries";
-  const eventDate = settings?.topbarDate || "15–17 October 2026";
+  const marqueeText = settings?.marqueeText || `Registration Open for Global Health Connect ${eventInfo.year}! • Secure your Booth Today • 150+ Speakers confirmed • Early Bird discount ending soon! • Join 8,000+ Professionals from 25+ Countries`;
+  const eventDate = settings?.topbarDate || eventInfo.eventDate;
 
   return (
     <>

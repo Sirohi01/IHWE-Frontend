@@ -363,7 +363,7 @@ const Sponsership = () => {
                 <h1 className="text-[#0B2C66] text-5xl lg:text-7xl font-black leading-[0.95] uppercase">
                   Sponsor
                   <span className="block text-[#76B82A] mt-1">
-                    IHWE EXPO 2026
+                    IHWE EXPO {eventInfo.year}
                   </span>
                 </h1>
 
@@ -487,7 +487,7 @@ const Sponsership = () => {
               <div className="w-16 h-[2px] bg-[#76B82A]"></div>
 
               <h2 className="text-[#0B2C66] text-[24px] font-black uppercase text-center">
-                Why Sponsor IHWE Expo 2026?
+                Why Sponsor IHWE Expo {eventInfo.year}?
               </h2>
 
               <div className="w-16 h-[2px] bg-[#76B82A]"></div>

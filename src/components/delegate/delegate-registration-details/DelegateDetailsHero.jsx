@@ -25,7 +25,7 @@ const DelegateDetailsHero = () => {
 
                 {/* ── Background Image ── */}
                 <img loading="lazy" decoding="async" src={bannerBg}
-                    alt="9th International Health & Wellness Expo 2026"
+                    alt={`${eventInfo.edition} International Health & Wellness Expo ${eventInfo.year}`}
                     className="absolute inset-0 w-full h-full object-cover object-center"
                 />
 
@@ -178,11 +178,11 @@ const DelegateDetailsHero = () => {
                         <div>
                             <p className="text-gray-900 text-xl font-medium mb-1">Edition Of Health & Wellness At</p>
                             <h2 className="text-[#1a4d1a] text-2xl font-semibold leading-snug mb-2">
-                                9th International Health & Wellness Expo 2026<br />(IHWE Global Edition)
+                                {eventInfo.edition} International Health & Wellness Expo {eventInfo.year}<br />(IHWE Global Edition)
                             </h2>
                             <div className="w-8 h-[3px] bg-[#4a8f2f] rounded mb-4" />
                             <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                Step into IHWE 2026, a leading global platform uniting healthcare, wellness, AYUSH,
+                                Step into IHWE {eventInfo.year}, a leading global platform uniting healthcare, wellness, AYUSH,
                                 organic, and sustainable industries under one roof. Whether you are a visitor
                                 discovering innovations or a corporate buyer seeking meaningful business
                                 connections, IHWE offers a high-value, curated experience with India's most

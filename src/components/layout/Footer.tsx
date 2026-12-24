@@ -367,7 +367,7 @@ const Footer = () => {
           <div className="flex flex-col gap-4 py-8 md:py-6 md:pr-6 border-b lg:border-b-0 lg:border-r border-[#1E2A45]">
             <div>
               <div className="mb-1.5 flex items-center gap-1.5">
-                <span className="text-white font-bold text-[15px] leading-none">9th IHWE</span>
+                <span className="text-white font-bold text-[15px] leading-none">{eventInfo.edition} IHWE</span>
                 <span className="relative inline-block">
                   <Sparkle style={{ top: '-10px', left: '-2px', animationDelay: '0s', fontSize: '10px' }} />
                   <Sparkle style={{ top: '-6px', right: '-4px', animationDelay: '0.4s', fontSize: '10px' }} />
@@ -605,7 +605,7 @@ const Footer = () => {
         style={{ background: "#030712" }}
       >
         <p className="text-[11px] text-slate-500">
-          © 2026 International Health & Wellness Expo. All Rights Reserved.
+          © {eventInfo.year} International Health & Wellness Expo. All Rights Reserved.
         </p>
 
         <div className="flex items-center justify-center flex-wrap gap-y-2">

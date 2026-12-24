@@ -554,7 +554,7 @@ const WhyExhibit = () => {
                   className="text-[#d26019] text-[13px] md:text-[15px] font-bold uppercase tracking-[0.2em] text-center lg:text-left"
                   style={{ textShadow: '1px 1px 1px rgba(0,0,0,0.3)' }}
                 >
-                  Why Exhibit at IHWE 2026
+                  Why Exhibit at IHWE {eventInfo.year}
                 </p>
               </div>
               <h1 
@@ -568,7 +568,7 @@ const WhyExhibit = () => {
                 className="text-base md:text-lg font-bold text-[#0e174f] mb-0.5 text-center lg:text-left"
                 style={{ textShadow: '1px 1px 1px rgba(0,0,0,0.2)' }}
               >
-                Exhibit at IHWE 2026
+                Exhibit at IHWE {eventInfo.year}
               </p>
               <p 
                 className="text-[#131730] text-[13px] md:text-[15px] max-w-xl mb-5 font-semibold leading-relaxed text-center lg:text-left mx-auto lg:mx-0"
@@ -712,7 +712,7 @@ const WhyExhibit = () => {
           <div className="text-center mb-4" data-aos="fade-up">
             <div className="flex items-center justify-center gap-4 mb-4">
                <span className="w-12 h-[2px] bg-[#1a6b3a]" />
-               <span className="text-[#0c0c3e] font-semibold text-lg md:text-xl uppercase tracking-[0.1em]">Top Reasons to Exhibit at IHWE 2026</span>
+               <span className="text-[#0c0c3e] font-semibold text-lg md:text-xl uppercase tracking-[0.1em]">Top Reasons to Exhibit at IHWE {eventInfo.year}</span>
                <span className="w-12 h-[2px] bg-[#1a6b3a]" />
             </div>
             {/* <h2 className="text-3xl md:text-4xl font-black text-[#00153c]">Why Your Brand Needs to be Here</h2> */}

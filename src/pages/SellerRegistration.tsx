@@ -41,6 +41,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 import {
     heroBackgroundApi,
@@ -112,6 +113,7 @@ const PACKAGE_METADATA: Record<string, any> = {
 };
 
 const SellerRegistration = () => {
+    const eventInfo = useEventInfo();
     const navigate = useNavigate();
     const [heroData, setHeroData] = useState<any>(null);
     const [isSuccess, setIsSuccess] = useState(false);
@@ -529,10 +531,10 @@ const SellerRegistration = () => {
                             >
                                 <div className="bg-slate-50/80 border-b border-slate-200 px-8 py-4">
                                     <h3 className="text-[22px] mb-2 font-semibold text-[#d26019]">
-                                        Welcome to the 9th Edition of International Health & Wellness Expo 2026 (Seller Portal)
+                                        Welcome to the {eventInfo.edition} Edition of International Health & Wellness Expo {eventInfo.year} (Seller Portal)
                                     </h3>
                                     <p className="mb-2 text-slate-600">
-                                        Join IHWE 2026 as a premiere exhibitor or delegate and connect with India's most trusted brands and manufacturers. 
+                                        Join IHWE {eventInfo.year} as a premiere exhibitor or delegate and connect with India's most trusted brands and manufacturers. 
                                         Step into a global platform uniting healthcare, wellness, AYUSH, and organic industries under one roof.
                                     </p>
                                     <p className="mb-2 text-slate-500 italic text-sm">
@@ -559,7 +561,7 @@ const SellerRegistration = () => {
                                         </button>
                                     </div>
                                     <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em] pt-4">
-                                         Secure B2B Seller Onboarding 🔹 IHWE 2026
+                                         Secure B2B Seller Onboarding 🔹 IHWE {eventInfo.year}
                                     </p>
                                 </div>
                             </motion.div>
@@ -578,7 +580,7 @@ const SellerRegistration = () => {
                                             {selectedCategory === 'domestic' ? 'Domestic' : 'International'} Seller Registration
                                         </h2>
                                         <p className="text-[10px] text-slate-500 uppercase tracking-[0.2em] mt-0.5 font-bold">
-                                            9th Edition · IHWE Global B2B Network 2026
+                                            {eventInfo.edition} Edition · IHWE Global B2B Network {eventInfo.year}
                                         </p>
                                     </div>
                                     <div className="flex gap-4">

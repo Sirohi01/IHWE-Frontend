@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { msmePmsSchemeApi, verifyApi } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 interface Props {
     open: boolean;
@@ -20,6 +21,7 @@ const emptyForm = {
 };
 
 const PmsApplicationModal: React.FC<Props> = ({ open, onClose }) => {
+    const eventInfo = useEventInfo();
     const { toast } = useToast();
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -161,9 +163,9 @@ const PmsApplicationModal: React.FC<Props> = ({ open, onClose }) => {
                 {/* Header */}
                 <div className="sticky top-0 z-20 bg-gradient-to-r from-[#064420] to-[#0a5a2a] px-6 py-4 flex items-center justify-between rounded-t-2xl">
                     <div>
-                        <h2 className="text-lg font-black text-white uppercase tracking-wide">Apply for PMS Scheme – IHWE 2026</h2>
+                        <h2 className="text-lg font-black text-white uppercase tracking-wide">Apply for PMS Scheme – IHWE {eventInfo.year}</h2>
                         <p className="text-[10px] text-white/70 uppercase tracking-widest mt-0.5 font-bold">
-                            9th Edition · International Health & Wellness Expo 2026
+                            {eventInfo.edition} Edition · International Health & Wellness Expo {eventInfo.year}
                         </p>
                     </div>
                     <button onClick={handleClose} className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">

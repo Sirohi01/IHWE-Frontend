@@ -695,7 +695,7 @@ const About = () => {
 
       <div style={{ width: 28, height: 1.5, background: '#d4a843', margin: '14px 0 16px' }} />
       <p style={{ fontSize: 12.5, lineHeight: 1.85, color: '#555', fontWeight: 300, marginBottom: 22 }}>
-        The 9th Edition – Global Edition marks a strategic evolution of IHWE, designed to attract:
+        The {eventInfo.edition} Edition – Global Edition marks a strategic evolution of IHWE, designed to attract:
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1082,7 +1082,7 @@ const About = () => {
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto p-12 rounded-3xl bg-white shadow-2xl overflow-hidden relative group">
             <div className="absolute top-0 left-0 w-2 h-full bg-[#23471d]" />
-            <h2 className="text-3xl font-inter text-slate-900 mb-6">Want to be part of IHWE 2026?</h2>
+            <h2 className="text-3xl font-inter text-slate-900 mb-6">Want to be part of IHWE {eventInfo.year}?</h2>
             <p className="text-slate-600 mb-10">Join thousands of healthcare leaders and pioneers in building the future of wellness.</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link to="/contact">

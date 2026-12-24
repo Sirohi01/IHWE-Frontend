@@ -46,6 +46,7 @@ export interface ParsedEventInfo {
   monthYear: string;
   monthYearTitle: string;
   year: string;
+  edition: string;
   day1Date: string;
   day2Date: string;
   day3Date: string;
@@ -99,6 +100,10 @@ export function parseEventDateInfo(data?: any): ParsedEventInfo {
   const monthNum = monthIdx >= 0 ? String(monthIdx + 1).padStart(2, "0") : "08";
   const derivedIso = `${year}-${monthNum}-${String(startDay).padStart(2, "0")}T00:00:00`;
 
+  const yearNum = parseInt(year, 10);
+  const derivedEditionNum = Number.isFinite(yearNum) ? Math.max(1, 9 + (yearNum - 2026)) : 9;
+  const edition = (data?.edition && String(data.edition).trim()) || toOrdinal(derivedEditionNum);
+
   let countdownIso = derivedIso;
   if (data?.countdownDate) {
     const raw = String(data.countdownDate).trim();
@@ -116,6 +121,7 @@ export function parseEventDateInfo(data?: any): ParsedEventInfo {
     monthYear,
     monthYearTitle,
     year,
+    edition,
     day1Date: `${startDay} ${monthUpper} ${year}`,
     day2Date: `${Math.min(startDay + 1, endDay)} ${monthUpper} ${year}`,
     day3Date: `${endDay} ${monthUpper} ${year}`,

@@ -27,6 +27,7 @@ import {
 import SectionContainer from "@/components/layout/SectionContainer";
 import refundBg from "@/assets/termPage.webp";
 import footerBand from "@/assets/footerband.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // Sparkle component
 const Sparkle = ({ style, color = "#5ef5e0", shadow = "#0A7C6E" }: { style?: React.CSSProperties, color?: string, shadow?: string }) => (
@@ -47,6 +48,7 @@ const Sparkle = ({ style, color = "#5ef5e0", shadow = "#0A7C6E" }: { style?: Rea
 );
 
 const RefundPolicy = () => {
+  const eventInfo = useEventInfo();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -420,10 +422,10 @@ const RefundPolicy = () => {
               </div>
               <div>
                 <h4 className="text-black font-black text-[10px] uppercase tracking-widest leading-tight mb-1.5">
-                  9th Edition of
+                  {eventInfo.edition} Edition of
                 </h4>
                 <p className="text-black text-[12px] font-bold leading-snug">
-                  International Health & Wellness Expo 2026 (IHWE – Global Edition) & Associated Programs
+                  International Health & Wellness Expo {eventInfo.year} (IHWE – Global Edition) & Associated Programs
                 </p>
               </div>
             </div>

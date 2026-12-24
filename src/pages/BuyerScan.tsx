@@ -103,7 +103,7 @@ const BuyerScan = () => {
 
         {/* Header */}
         <div className="bg-[#1e3a5f] rounded-2xl p-6 text-white text-center mb-4 shadow-lg">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-70 mb-1">9th IHWE 2026 — Buyer Pass</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-70 mb-1">{eventInfo.edition} IHWE {eventInfo.year} — Buyer Pass</p>
           <h1 className="text-2xl font-black uppercase tracking-wide">{buyer.fullName}</h1>
           {buyer.designation && <p className="text-sm opacity-80 mt-1">{buyer.designation}</p>}
           <p className="text-xs opacity-60 mt-0.5 font-medium">{buyer.companyName}</p>
@@ -153,7 +153,7 @@ const BuyerScan = () => {
         </div>
 
         <p className="text-center text-[10px] text-gray-400 mt-6 font-medium">
-          9th International Health & Wellness Expo<br />
+          {eventInfo.edition} International Health & Wellness Expo<br />
           Hall 12 · Pragati Maidan, New Delhi · {eventInfo.shortDate}
         </p>
       </div>

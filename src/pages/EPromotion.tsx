@@ -5,6 +5,7 @@ import {
   Users, Globe, ArrowRight, Zap, Target, Rocket, Briefcase, Star
 } from "lucide-react";
 import { ePromotionApi, heroBackgroundApi, SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 
 // ── Sub-components defined OUTSIDE to prevent remount on re-render ──────────
@@ -58,6 +59,7 @@ const statCards = [
 
 // ── Main Page ────────────────────────────────────────────────────────────────
 const EPromotion = () => {
+  const eventInfo = useEventInfo();
   const [heroData, setHeroData] = useState<any>(null);
   const [data, setData] = useState({
     subheading: 'Promotion',
@@ -155,7 +157,7 @@ const EPromotion = () => {
             {heroData?.heading || "E-Promotion Opportunities"}
           </h1>
           <p className="text-white/70 text-base md:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-            {heroData?.shortDescription || "Take advantage of exclusive online promotion opportunities with the 9th International Expo."}
+            {heroData?.shortDescription || `Take advantage of exclusive online promotion opportunities with the ${eventInfo.edition} International Expo.`}
           </p>
         </div>
       </section>

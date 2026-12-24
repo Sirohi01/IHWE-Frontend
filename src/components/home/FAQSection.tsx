@@ -5,6 +5,7 @@ import { Plus, Minus, HelpCircle } from "lucide-react";
 import { faqApi, SERVER_URL } from "@/lib/api";
 import leaf from "@/assets/leaf.webp";
 import SectionContainer from "@/components/layout/SectionContainer";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // Fallback static data shown while loading or if API fails
 const fallbackData = {
@@ -20,8 +21,17 @@ const fallbackData = {
 };
 
 const FAQSection = () => {
+  const eventInfo = useEventInfo();
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
-  const [faqData, setFaqData] = useState<any>(fallbackData);
+  const [faqData, setFaqData] = useState<any>({
+    ...fallbackData,
+    description: `Find answers to common inquiries about the ${eventInfo.edition} International Health & Wellness Expo ${eventInfo.year}.`,
+    items: fallbackData.items.map((item, idx) =>
+      idx === 0
+        ? { ...item, question: `What is the ${eventInfo.edition} International Health & Wellness Expo ${eventInfo.year}?` }
+        : item
+    ),
+  });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -152,7 +162,7 @@ const FAQSection = () => {
                     />
                   ) : faqData?.defaultImage ? (
                     <img loading="lazy" decoding="async" src={faqData.defaultImage.startsWith('http') ? faqData.defaultImage : `${SERVER_URL}${faqData.defaultImage}`}
-                      alt={faqData?.defaultImageAlt || "9th International Health & Wellness Expo 2026"}
+                      alt={faqData?.defaultImageAlt || `${eventInfo.edition} International Health & Wellness Expo ${eventInfo.year}`}
                       className="w-full h-full object-cover"
                     />
                   ) : (
@@ -174,7 +184,7 @@ const FAQSection = () => {
             {/* CTA below image */}
             <div className="mt-3 p-3.5 bg-white border border-slate-100 shadow-sm text-center">
               <p className="text-slate-500 text-[11px] font-medium mb-2">
-                "Still have questions about exhibiting at IHWE 2026?"
+                "Still have questions about exhibiting at IHWE {eventInfo.year}?"
               </p>
               <Link
                 to="/contact"

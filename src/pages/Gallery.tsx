@@ -30,8 +30,10 @@ import "react-lazy-load-image-component/src/effects/blur.css";
 import gallHero from "../assets/gall.webp";
 
 import { galleryApi, heroBackgroundApi, SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const Gallery = () => {
+    const eventInfo = useEventInfo();
     const [filter, setFilter] = useState("photo");
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = filter === "press" ? 15 : 8;
@@ -326,7 +328,7 @@ const Gallery = () => {
                         {heroData?.heading || "Event Gallery"}
                     </h1>
                     <p className="text-white/70 text-base md:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-                        {heroData?.shortDescription || "Relive the highlights, innovations, and vibrant moments of 9th IHWE 2026."}
+                        {heroData?.shortDescription || `Relive the highlights, innovations, and vibrant moments of ${eventInfo.edition} IHWE ${eventInfo.year}.`}
                     </p>
                 </div>
             </section>

@@ -39,7 +39,7 @@ const BlogFooter: React.FC = () => {
           {/* Right: Event Info */}
           <div className="w-full lg:w-[30%] pl-10 py-1 flex flex-col items-start lg:items-end text-left lg:text-right">
             <div className="flex flex-col items-start lg:items-end leading-tight uppercase">
-              <span className="text-[11px] font-bold tracking-widest text-[#00df82]">International Health & Wellness Expo 2026</span>
+              <span className="text-[11px] font-bold tracking-widest text-[#00df82]">International Health & Wellness Expo {eventInfo.year}</span>
               <div className="flex items-center gap-3 mt-1">
                 <span className="text-[11px] font-medium tracking-tight">{eventInfo.eventDate}</span>
                 <span className="w-1 h-1 bg-white/20 rounded-full" />

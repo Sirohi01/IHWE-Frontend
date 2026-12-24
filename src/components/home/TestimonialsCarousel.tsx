@@ -15,6 +15,7 @@ import img3 from '../../assets/3 (1).webp';
 import img4 from '../../assets/4.webp';
 
 import { newTestimonialsApi, SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // ─── Sparkle component for premium button ───
 const Sparkle = ({ style }: { style?: React.CSSProperties }) => (
@@ -418,6 +419,7 @@ const SectionDivider = ({ text }: { text: string }) => (
 
 // ─── Main Component ───
 const TestimonialsCarousel = () => {
+  const eventInfo = useEventInfo();
   const [data, setData] = useState<any>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -742,7 +744,7 @@ const TestimonialsCarousel = () => {
               <div className="flex flex-col md:flex-row items-center md:justify-start gap-1 md:gap-2 mb-4 md:mb-0">
                 <span className="text-white font-bold text-base md:text-[14px]">{settings.ctaMainText || "Be the Next"}</span>
                 <span className="text-[#f5c842] font-black text-lg md:text-[15px]">{settings.ctaSubText || "Success Story"}</span>
-                <div className="text-white font-black text-base md:text-[14px] md:ml-1">{settings.ctaBottomText || "at IHWE 2026!"}</div>
+                <div className="text-white font-black text-base md:text-[14px] md:ml-1">{settings.ctaBottomText || `at IHWE ${eventInfo.year}!`}</div>
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 mt-4 md:mt-0">

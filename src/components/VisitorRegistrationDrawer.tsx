@@ -4,6 +4,7 @@ import { X, CheckCircle, User, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 interface VisitorRegistrationDrawerProps {
     open: boolean;
@@ -11,6 +12,7 @@ interface VisitorRegistrationDrawerProps {
 }
 
 const VisitorRegistrationDrawer = ({ open, onClose }: VisitorRegistrationDrawerProps) => {
+    const eventInfo = useEventInfo();
     const [submitted, setSubmitted] = useState(false);
 
     useEffect(() => {
@@ -115,7 +117,7 @@ const VisitorRegistrationDrawer = ({ open, onClose }: VisitorRegistrationDrawerP
                                     </div>
                                     <h3 className="text-2xl font-bold text-slate-900 mb-2 tracking-tight">Registration Complete!</h3>
                                     <p className="text-slate-600 mb-6 max-w-xs leading-relaxed text-sm">
-                                        Thank you for registering to visit IHWE 2026. Your visitor pass details have been sent to your email address.
+                                        Thank you for registering to visit IHWE {eventInfo.year}. Your visitor pass details have been sent to your email address.
                                     </p>
                                     <Button
                                         onClick={() => { setSubmitted(false); onClose(); }}

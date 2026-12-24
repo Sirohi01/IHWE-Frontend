@@ -176,7 +176,7 @@ const IndustryZoneDetail = () => {
                                                 {!zone.description.includes('<p>') && (
                                                     <>
                                                         <p>
-                                                            The 9th International Health & Wellness Expo 2026 presents a dedicated pavilion for the {zone.title} sector. This specialized zone is designed to create a concentrated environment for business growth, knowledge exchange, and technical demonstrations.
+                                                            The {eventInfo.edition} International Health & Wellness Expo {eventInfo.year} presents a dedicated pavilion for the {zone.title} sector. This specialized zone is designed to create a concentrated environment for business growth, knowledge exchange, and technical demonstrations.
                                                         </p>
                                                         <p>
                                                             As the healthcare landscape evolves, this pavilion serves as the epicenter for the latest advancements, bringing together a diverse ecosystem of stakeholders—from established multinational corporations to agile startups pushing the boundaries of what's possible.

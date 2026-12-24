@@ -33,7 +33,7 @@ const navLinks = [
     dropdown: [
       { label: "Why Exhibit at IHWE?", path: "/why-exhibit", icon: HelpCircle, description: "Maximize your brand visibility and growth" },
       { label: "Exhibitor List", path: "/exhibitors", icon: FileCheck, description: "View the list of confirmed participating brands" },
-      { label: "Why Visit IHWE", path: "/why-visit", icon: Layout, description: "Secure your premium space at IHWE 2026" },
+      { label: "Why Visit IHWE", path: "/why-visit", icon: Layout, description: "Secure your premium space at IHWE" },
       // { label: "Buyer-Seller Meet", path: "/buyer-seller-meet", icon: Users, description: "Connect with buyers and sellers at IHWE" },
       // { label: "MSME PMS Scheme", path: "/msme-pms-scheme", icon: ShieldCheck, description: "Government subsidy for MSME exhibitors" },
       { label: "MSME PMS Scheme", path: "/government-msme-pms-schemes", icon: ShieldCheck, description: "Government subsidy for MSME exhibitors" },
@@ -152,11 +152,11 @@ const Navbar = ({ onRegisterVisit }: NavbarProps) => {
           {/* ─── DESKTOP NAV (unchanged) ─── */}
           <div className="hidden xl:flex items-center justify-between py-0 relative h-14">
             <div className="relative z-[150] h-full flex items-center gap-2">
-              <Link to="/" className="h-full flex items-center min-w-[120px] md:min-w-[155px]">
+              <Link to="/" className="h-full flex items-center shrink-0 pr-1">
                 {settings?.logo ? (
                   <img loading="lazy" decoding="async" src={`${SERVER_URL}${settings.logo}`}
                     alt="IHWE Logo"
-                    className="absolute top-[58%] -translate-y-1/2 left-0 h-32 md:h-40 w-auto object-contain transition-transform duration-500 drop-shadow-[0_12px_25px_rgba(0,0,0,0.15)]"
+                    className="h-11 md:h-12 max-w-[165px] w-auto object-contain transition-transform duration-300"
                   />
                 ) : (
                   <div className="flex flex-col">
@@ -333,16 +333,16 @@ const Navbar = ({ onRegisterVisit }: NavbarProps) => {
 
           {/* ─── MOBILE TOP NAV ─── */}
           <div className="flex xl:hidden items-center justify-between h-[60px] relative">
-            <Link to="/" className="relative z-[150] flex items-center h-full w-[130px]">
+            <Link to="/" className="relative z-[150] flex items-center h-full shrink-0 pr-2">
               {settings?.logo ? (
                 <img loading="lazy" decoding="async" src={`${SERVER_URL}${settings.logo}`}
                   alt="IHWE Logo"
-                  className="absolute top-[56%] -translate-y-1/2 left-0 h-20 md:h-24 w-auto object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.15)]"
+                  className="h-10 md:h-12 max-w-[140px] w-auto object-contain"
                 />
               ) : (
                 <div className="flex flex-col">
                   <span className="text-lg font-black text-[#23471d] leading-none tracking-tight">IHWE</span>
-                  <span className="text-[8px] font-bold text-[#d26019] tracking-widest uppercase">EXPO 2026</span>
+                  <span className="text-[8px] font-bold text-[#d26019] tracking-widest uppercase">EXPO {eventInfo.year}</span>
                 </div>
               )}
             </Link>

@@ -327,7 +327,7 @@ const DownloadBadge = () => {
               {heroData?.heading || "Download Badge"}
             </h1>
             <p className="text-white/70 text-base md:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-              {heroData?.shortDescription || "Access your digital entry pass for the 9th International Expo."}
+              {heroData?.shortDescription || `Access your digital entry pass for the ${eventInfo.edition} International Expo.`}
             </p>
           </div>
         </section>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 interface BlogHeroProps {
   settings?: any;
@@ -8,6 +9,7 @@ interface BlogHeroProps {
 }
 
 const BlogHero: React.FC<BlogHeroProps> = ({ settings, onSearch, heroImage }) => {
+  const eventInfo = useEventInfo();
   return (
     <section className="relative overflow-hidden bg-white">
 
@@ -103,7 +105,7 @@ const BlogHero: React.FC<BlogHeroProps> = ({ settings, onSearch, heroImage }) =>
               >
                 International<br />
                 Health & Wellness<br />
-                Expo <span className="text-[#098E7B]">2026</span>
+                Expo <span className="text-[#098E7B]">{eventInfo.year}</span>
               </motion.h2>
             </motion.div>
 

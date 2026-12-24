@@ -9,6 +9,7 @@ import { sanitizeHtml } from "@/utils/sanitizeHtml";
 import termBanner from "@/assets/termPage.webp";
 import team1Icon from "@/assets/team1.webp";
 import doc22Icon from "@/assets/doc22.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // Sparkle component
 const Sparkle = ({ style, color = "#fca5a5", shadow = "#5E0006" }: { style?: React.CSSProperties, color?: string, shadow?: string }) => (
@@ -103,6 +104,7 @@ const parseContent = (htmlContent: string) => {
 };
 
 const TermsOfService: React.FC = () => {
+  const eventInfo = useEventInfo();
   const [policy, setPolicy] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -354,7 +356,7 @@ const TermsOfService: React.FC = () => {
               <div className="max-w-2xl relative z-10 p-4 md:p-0">
                 <h1 className="text-3xl md:text-5xl lg:text-[54px] font-[900] text-[#0f2e1d] leading-[1.1] mb-2 tracking-tight">
                   Terms & Conditions – <br className="hidden md:block" />
-                  IHWE <span className="text-[#32965d]">2026</span>
+                  IHWE <span className="text-[#32965d]">{eventInfo.year}</span>
                 </h1>
                 <div className="w-16 h-1 bg-[#32965d] rounded-full my-4 md:my-6"></div>
                 <p className="text-[#0f2e1d] font-[800] text-sm md:text-[15px] tracking-wide">
@@ -394,8 +396,8 @@ const TermsOfService: React.FC = () => {
                 <img loading="lazy" decoding="async" src={doc22Icon} alt="IHWE Edition" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col justify-center">
-                <span className="text-[#115d33] font-[800] text-[12px] md:text-[13px] tracking-wide mb-0.5">9th Edition of</span>
-                <h3 className="font-[900] text-slate-800 text-[12px] md:text-[12px] leading-tight">International Health & Wellness Expo 2026</h3>
+                <span className="text-[#115d33] font-[800] text-[12px] md:text-[13px] tracking-wide mb-0.5">{eventInfo.edition} Edition of</span>
+                <h3 className="font-[900] text-slate-800 text-[12px] md:text-[12px] leading-tight">International Health & Wellness Expo {eventInfo.year}</h3>
                 <p className="text-slate-600 text-[11px] md:text-[12.5px] font-[700] mt-0.5">(IHWE – Global Edition) & Associated Programs</p>
               </div>
             </div>
