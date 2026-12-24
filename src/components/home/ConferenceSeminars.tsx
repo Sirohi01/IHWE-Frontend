@@ -5,6 +5,7 @@ import SectionContainer from '../layout/SectionContainer';
 import { Link } from 'react-router-dom';
 import learnImg from '@/assets/learn.webp';
 import arogyaLogo from '@/assets/arogya.png';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 // Orange Sparkle component
 const OrangeSparkle = ({ style }: { style?: React.CSSProperties }) => (
@@ -26,6 +27,7 @@ const OrangeSparkle = ({ style }: { style?: React.CSSProperties }) => (
 );
 
 const ConferenceSeminars = () => {
+  const eventInfo = useEventInfo();
   return (
     <section className="bg-[#0b4d17] pt-6 pb-6 overflow-hidden relative">
 
@@ -198,7 +200,7 @@ const ConferenceSeminars = () => {
           {/* Event Info Stack */}
           <div className="hidden lg:flex flex-col gap-6 pl-2">
             {[
-              { icon: Calendar, title: '21 – 23',          sub: 'AUGUST 2026' },
+              { icon: Calendar, title: eventInfo.dateRange, sub: eventInfo.monthYear },
               { icon: MapPin,   title: 'PRAGATI MAIDAN',   sub: 'NEW DELHI'  },
               { icon: Users,    title: 'INSIGHTS. IDEAS.', sub: 'IMPACT.'    },
             ].map((item, i) => (

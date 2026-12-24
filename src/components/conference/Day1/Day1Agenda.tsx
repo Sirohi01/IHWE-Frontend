@@ -1,4 +1,5 @@
 import React from "react";
+import { useEventInfo } from "@/hooks/useEventInfo";
 import { motion } from "framer-motion";
 
 const agendaData = [
@@ -89,6 +90,7 @@ const agendaData = [
 ];
 
 const Day1Agenda: React.FC = () => {
+  const eventInfo = useEventInfo();
   return (
     <section className="py-0 bg-[#F0FDF4]/50">
       <div className="container mx-auto px-6 max-w-[1320px]">
@@ -96,7 +98,7 @@ const Day1Agenda: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <h2 className="text-[18px] md:text-[20px] font-black text-[#4E9F3D] uppercase tracking-tight font-sans">
-            DAY 1 AGENDA — 21 AUGUST 2026
+            DAY 1 AGENDA — {eventInfo.day1Date}
           </h2>
           <p className="text-[11px] font-bold text-[#5F6B7A] uppercase tracking-[0.2em] mt-1">
             6 Insightful Sessions | 1 Powerful Day

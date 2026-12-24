@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { API_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 import { CheckCircle, XCircle, Loader2, User, Building2, Phone, Mail, MapPin, Tag, Globe, Hash, Calendar, ShoppingBag } from "lucide-react";
 
 interface Buyer {
@@ -52,6 +53,7 @@ const BuyerScan = () => {
   const [buyer, setBuyer] = useState<Buyer | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const eventInfo = useEventInfo();
 
   useEffect(() => {
     if (!registrationId) { setError("No registration ID provided."); setLoading(false); return; }
@@ -151,8 +153,8 @@ const BuyerScan = () => {
         </div>
 
         <p className="text-center text-[10px] text-gray-400 mt-6 font-medium">
-          9th International Health & Wellness Expo 2026<br />
-          Hall 12 · Pragati Maidan, New Delhi · 21–23 Aug 2026
+          9th International Health & Wellness Expo<br />
+          Hall 12 · Pragati Maidan, New Delhi · {eventInfo.shortDate}
         </p>
       </div>
     </div>

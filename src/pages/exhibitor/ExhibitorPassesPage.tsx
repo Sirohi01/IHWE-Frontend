@@ -15,11 +15,13 @@ import notepadImg from "@/assets/notepad.webp";
 import Swal from "sweetalert2";
 import DelegateRegistrationModal from "./DelegateRegistrationModal";
 import { logActivity } from "@/utils/activityLogger";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const isVehiclePassId = (id?: string) => id === 'vehicle';
 
 export default function ExhibitorPassesPage() {
     const { data } = useExhibitorCtx();
+    const eventInfo = useEventInfo();
     const navigate = useNavigate();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isDelegateModalOpen, setIsDelegateModalOpen] = useState(false);
@@ -835,7 +837,7 @@ export default function ExhibitorPassesPage() {
                         </div>
                     </div>
                     <div className="mt-1.5 bg-emerald-50 border border-emerald-100 rounded-lg py-1.5 text-center">
-                        <span className="text-[10px] font-black text-emerald-700">Provided for ALL 3 DAYS (21 – 23 August 2026)</span>
+                        <span className="text-[10px] font-black text-emerald-700">Provided for ALL 3 DAYS ({eventInfo.eventDate})</span>
                     </div>
                 </div>
             </div>

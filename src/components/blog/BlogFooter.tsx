@@ -1,8 +1,10 @@
 import React from 'react';
 import { ArrowRight, Plus } from 'lucide-react';
 import lotusImg from '../../assets/blog/outputonlinepngtools.webp';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 const BlogFooter: React.FC = () => {
+  const eventInfo = useEventInfo();
   return (
     <footer className="bg-[#010F33] text-white pt-0 pb-0 overflow-hidden">
       <div className="container mx-auto px-5 md:px-12">
@@ -39,7 +41,7 @@ const BlogFooter: React.FC = () => {
             <div className="flex flex-col items-start lg:items-end leading-tight uppercase">
               <span className="text-[11px] font-bold tracking-widest text-[#00df82]">International Health & Wellness Expo 2026</span>
               <div className="flex items-center gap-3 mt-1">
-                <span className="text-[11px] font-medium tracking-tight">21 - 23 August 2026</span>
+                <span className="text-[11px] font-medium tracking-tight">{eventInfo.eventDate}</span>
                 <span className="w-1 h-1 bg-white/20 rounded-full" />
                 <span className="text-[11px] font-medium tracking-tight">Pragati Maidan, New Delhi</span>
               </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 /**
  * HALL NO. 12 — HALL LAYOUT
@@ -338,6 +339,7 @@ function StallBox({ stall, current }: { stall: Stall; current: boolean }) {
 }
 
 export default function FloorPlanPreview({ currentStallNo }: { currentStallNo?: string | string[] }) {
+  const eventInfo = useEventInfo();
   const allBlocks = [...stalls, PAPER_PRESENTATION];
 
   return (
@@ -374,7 +376,7 @@ export default function FloorPlanPreview({ currentStallNo }: { currentStallNo?: 
         textLength="440"
         lengthAdjust="spacingAndGlyphs"
       >
-        21 TO 23 AUGUST 2026
+        {`${eventInfo.dateRange.replace("–", "TO")} ${eventInfo.monthYear}`}
       </text>
       <text
         x="448"

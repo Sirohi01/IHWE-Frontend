@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Download, ChevronRight, Home, Users, Share2, ShieldCheck, Globe, Zap } from "lucide-react";
 import amanImage from "../../../assets/dayimagesarogyasangosti/sagar.webp";
 import { SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 interface Day3HeroProps {
   data?: {
@@ -18,10 +19,11 @@ interface Day3HeroProps {
 }
 
 const Day3Hero: React.FC<Day3HeroProps> = ({ data, defaultImage }) => {
+  const eventInfo = useEventInfo();
   const heroData = data || {
     title: "Wellness & Ayush",
     subtitle: "Leadership Forum",
-    date: "23 August 2026",
+    date: eventInfo.day3Date,
     category: "Day 3",
     description: "Strengthening prevention, public health & sustainability for a healthier planet.",
     backgroundImage: "",

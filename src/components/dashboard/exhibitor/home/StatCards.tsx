@@ -2,6 +2,7 @@ import { Store, CheckCircle, FileText, Megaphone, CalendarDays } from "lucide-re
 import { useState, useEffect } from "react";
 import { useExhibitorCtx } from "@/context/ExhibitorContext";
 import { API_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const hasFile = (value: any) => value !== undefined && value !== null && String(value).trim() !== "";
 
@@ -24,6 +25,7 @@ const fallbackDocumentStats = (data: any) => {
 
 export default function StatCards() {
     const { data, myStalls: ctxMyStalls } = useExhibitorCtx();
+    const eventInfo = useEventInfo();
     const myStalls = Array.isArray(ctxMyStalls) ? ctxMyStalls : [];
     const [timeLeft, setTimeLeft] = useState({
         days: 0,
@@ -112,8 +114,7 @@ export default function StatCards() {
     }, [data?._id]);
 
     useEffect(() => {
-        // Hardcoded to match IntroductionSection.tsx exactly as requested
-        const targetDate = new Date("2026-08-21T00:00:00");
+        const targetDate = new Date(data?.eventId?.startDate || eventInfo.countdownIso);
 
         const updateTimer = () => {
             if (!targetDate || isNaN(targetDate.getTime())) {

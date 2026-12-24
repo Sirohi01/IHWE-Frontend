@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import Swal from 'sweetalert2';
 import { cn } from "@/lib/utils";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // ── Components ──────────────────────────────────────────────────────────────────
 
@@ -276,6 +277,7 @@ const FileInputButton = ({ id, label, icon: Icon }: { id: string, label: string,
 
 export default function BuyerFeedbackForm() {
     const { currentBuyer } = useAuth();
+    const eventInfo = useEventInfo();
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [form, setForm] = useState({
@@ -445,8 +447,8 @@ export default function BuyerFeedbackForm() {
                             <div className="flex items-start gap-2">
                                 <Calendar className="text-[#b48a3c] mt-0.5" size={16} />
                                 <div>
-                                    <p className="text-[11pt] font-black leading-none mb-0.5">21 – 23</p>
-                                    <p className="text-[6pt] uppercase tracking-widest text-white/90">AUGUST 2026</p>
+                                    <p className="text-[11pt] font-black leading-none mb-0.5">{eventInfo.dateRange}</p>
+                                    <p className="text-[6pt] uppercase tracking-widest text-white/90">{eventInfo.monthYear}</p>
                                 </div>
                             </div>
                             <div className="flex items-start gap-2">

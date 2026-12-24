@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Globe, Trophy, ArrowRight, Leaf } from 'lucide-react';
 import SectionContainer from '../layout/SectionContainer';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 // Sparkle component
 const Sparkle = ({ style }: { style?: React.CSSProperties }) => (
@@ -23,6 +24,7 @@ const Sparkle = ({ style }: { style?: React.CSSProperties }) => (
 );
 
 const EventInfoBanner = () => {
+  const eventInfo = useEventInfo();
   return (
     <>
       {/* Keyframes injected via style tag */}
@@ -89,8 +91,8 @@ const EventInfoBanner = () => {
                 <Calendar className="w-6 h-6 md:w-5 md:h-5 text-[#0b2912]" />
               </div>
               <div>
-                <p className="text-[20px] md:text-[18px] font-bold text-white leading-none">21 – 23</p>
-                <p className="text-[12px] md:text-[11px] font-semibold text-gray-300 uppercase tracking-wider">AUGUST 2026</p>
+                <p className="text-[20px] md:text-[18px] font-bold text-white leading-none">{eventInfo.dateRange}</p>
+                <p className="text-[12px] md:text-[11px] font-semibold text-gray-300 uppercase tracking-wider">{eventInfo.monthYear}</p>
               </div>
             </div>
 

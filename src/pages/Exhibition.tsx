@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { heroBackgroundApi, SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const boothPackages = [
   { name: "Standard", price: "$3,500", size: "9 sqm", features: ["Shell scheme booth", "Fascia board", "2 spotlights", "1 power socket", "2 exhibitor passes"] },
@@ -24,6 +25,10 @@ interface ExhibitionProps {
 
 const Exhibition = () => {
   const [heroData, setHeroData] = useState<any>(null);
+  const eventInfo = useEventInfo();
+  const dynamicFaqs = faqs.map((item, idx) =>
+    idx === 0 ? { ...item, a: `${eventInfo.eventDate} at ${eventInfo.venueName}, ${eventInfo.venueAddress}.` } : item
+  );
 
   useEffect(() => {
     const fetchHero = async () => {
@@ -146,7 +151,7 @@ const Exhibition = () => {
             <HelpCircle className="w-8 h-8 text-primary inline mr-2" />Frequently Asked Questions
           </h2>
           <Accordion type="single" collapsible className="space-y-3">
-            {faqs.map((f, i) => (
+            {dynamicFaqs.map((f, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border border-border/50 rounded-xl px-6">
                 <AccordionTrigger className="text-foreground font-medium py-4">{f.q}</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-4">{f.a}</AccordionContent>

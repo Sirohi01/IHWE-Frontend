@@ -33,8 +33,10 @@ import Sparkle from "@/components/about/Sparkle";
 import EventOverview from "@/components/about/EventOverview";
 
 import { VenueStats } from "@/components/about/AboutStats";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const About = () => {
+  const eventInfo = useEventInfo();
   const [heroData, setHeroData] = useState<any>(null);
   const [eventOverviewData, setEventOverviewData] = useState<any>(null);
   const [visionMission, setVisionMission] = useState<any>(null);
@@ -283,7 +285,7 @@ const About = () => {
               >
                 <div className="flex items-center gap-2">
                   <Calendar size={14} className="text-[#d26019]" strokeWidth={2.5} />
-                  <span>21-23 August 2026</span>
+                  <span>{eventInfo.eventDate}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <MapPin size={14} className="text-[#d26019]" strokeWidth={2.5} />

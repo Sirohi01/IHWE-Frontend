@@ -3,9 +3,11 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download, Mic, ChevronRight, Home, Users, Share2 } from "lucide-react";
 import arogyaLogo from "../../../assets/arogyasangosti.png";
 import amanImage from "../../../assets/dayimagesarogyasangosti/design1.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const Day1Hero: React.FC = () => {
   const darkYellow = "#C9A227";
+  const eventInfo = useEventInfo();
   return (
     <section className="relative h-[420px] md:h-[500px] lg:h-[580px] w-full flex items-center overflow-hidden font-sans">
 
@@ -42,7 +44,7 @@ const Day1Hero: React.FC = () => {
               Day 1
             </span>
             <span className="px-5 py-1.5 bg-white text-[#0B2C66] text-[13px] font-black rounded-full uppercase tracking-widest border-2 border-[#0B2C66] shadow-sm">
-              21 August 2026
+              {eventInfo.day1Date}
             </span>
           </div>
 

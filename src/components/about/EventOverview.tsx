@@ -1,12 +1,14 @@
 import React from "react";
 import SectionContainer from "@/components/layout/SectionContainer";
 import * as LucideIcons from "lucide-react";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 interface EventOverviewProps {
   eventOverviewData: any;
 }
 
 const EventOverview: React.FC<EventOverviewProps> = ({ eventOverviewData }) => {
+  const eventInfo = useEventInfo();
   return (
     <section className="pt-4 pb-0 bg-white relative z-10">
       <SectionContainer>
@@ -41,7 +43,7 @@ const EventOverview: React.FC<EventOverviewProps> = ({ eventOverviewData }) => {
                 Now in its 9th Edition, IHWE has evolved into a comprehensive business, knowledge, and networking platform, attracting exhibitors, buyers, healthcare professionals, startups, and international delegates from across India and global markets.
               </p>
               <p className="text-gray-900 text-sm leading-[1.6] text-justify strip-editor-bg" style={{ fontFamily: "'Inter', sans-serif", textAlign: 'justify' }}>
-                Scheduled from 21st – 23rd August 2026 at Pragati Maidan, New Delhi, the expo is strategically designed to enable business growth, industry collaboration, and global trade opportunities in one high-impact environment.
+                Scheduled from {eventInfo.ordinalDate} at Pragati Maidan, New Delhi, the expo is strategically designed to enable business growth, industry collaboration, and global trade opportunities in one high-impact environment.
               </p>
             </div>
           )}

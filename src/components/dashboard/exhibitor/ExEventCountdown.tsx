@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
+import { parseEventDateInfo, useEventInfo } from "@/hooks/useEventInfo";
 
 const ExEventCountdown = ({ targetDateString }: { targetDateString?: string }) => {
+    const eventInfo = useEventInfo();
+    const resolvedTarget = targetDateString || eventInfo.countdownIso || parseEventDateInfo().countdownIso;
     const [timeLeft, setTimeLeft] = useState({
         days: 0,
         hours: 0,
@@ -9,7 +12,7 @@ const ExEventCountdown = ({ targetDateString }: { targetDateString?: string }) =
     });
 
     useEffect(() => {
-        const targetDate = targetDateString ? new Date(targetDateString) : new Date("2026-08-21T00:00:00");
+        const targetDate = new Date(resolvedTarget);
         const timer = setInterval(() => {
             const now = new Date();
             const difference = targetDate.getTime() - now.getTime();
@@ -26,7 +29,7 @@ const ExEventCountdown = ({ targetDateString }: { targetDateString?: string }) =
             });
         }, 1000);
         return () => clearInterval(timer);
-    }, [targetDateString]);
+    }, [resolvedTarget]);
 
     const boxes = [
         { label: "DAYS", value: timeLeft.days, color: "#d26019" },

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Store, Calendar, Wrench, AlertTriangle, Users } from "lucide-react";
 import Hero from "@/assets/exhibitor/myeventhero2.webp";
 import { useNavigate } from "react-router-dom";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const formatDateRange = (start?: string, end?: string) => {
     if (!start) return { value: "TBD", sub: "Dates pending" };
@@ -104,7 +105,8 @@ function InfoCard({ icon: Icon, iconBg, label, value, sub }: {
 
 export default function MyEventHero({ data, myStalls = [] }: { data: any; myStalls?: any[] }) {
     const navigate = useNavigate();
-    const fallbackDate = new Date("2026-08-21T00:00:00");
+    const eventInfo = useEventInfo();
+    const fallbackDate = new Date(eventInfo.countdownIso);
     const rawDate = data?.eventId?.startDate ? new Date(data.eventId.startDate) : null;
     const isInvalidOrPast = !rawDate || Number.isNaN(rawDate.getTime()) || rawDate.getTime() <= Date.now();
     const eventStart = isInvalidOrPast ? fallbackDate : rawDate;

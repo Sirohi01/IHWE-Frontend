@@ -6,6 +6,7 @@ import {
   Users, Handshake, Package, Sparkles, Camera, ShieldCheck, UserCheck, Activity, Award, Briefcase
 } from "lucide-react";
 import { introductionApi, SERVER_URL } from "../../lib/api";
+import { parseEventDateInfo } from "@/hooks/useEventInfo";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   Award: <Award size={32} className="text-[#1a6b3a]" />,
@@ -35,7 +36,7 @@ const EventCountdown = ({ targetDateString }: { targetDateString?: string }) => 
   });
 
   useEffect(() => {
-    const targetDate = targetDateString ? new Date(targetDateString) : new Date("2026-08-21T00:00:00");
+    const targetDate = targetDateString ? new Date(targetDateString) : new Date(parseEventDateInfo().countdownIso);
     const timer = setInterval(() => {
       const now = new Date();
       const difference = targetDate.getTime() - now.getTime();

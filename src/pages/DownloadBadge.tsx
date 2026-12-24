@@ -10,12 +10,14 @@ import { settingsApi, heroBackgroundApi, SERVER_URL, visitorAuthApi, eventHighli
 import Swal from "sweetalert2";
 import QRCode from "react-qr-code";
 import { toPng } from "html-to-image";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 
 const DownloadBadge = () => {
   const [settings, setSettings] = useState<any>(null);
   const [heroData, setHeroData] = useState<any>(null);
   const [eventData, setEventData] = useState<any>(null);
+  const eventInfo = useEventInfo();
   const [credentials, setCredentials] = useState("");
   const [otp, setOtp] = useState("");
   const [showOtp, setShowOtp] = useState(false);
@@ -553,7 +555,7 @@ const DownloadBadge = () => {
                             <div className="flex items-center gap-2 mt-1">
                                <div className="h-2 w-2 rounded-full bg-[#23471d]" />
                                <span className="text-[10px] font-black text-[#23471d] uppercase tracking-wider">
-                                  {eventData?.eventDate || "21 - 23 August 2026"}
+                                  {eventData?.eventDate || eventInfo.eventDate}
                                </span>
                             </div>
                           </div>
@@ -581,7 +583,7 @@ const DownloadBadge = () => {
                           />
                         </div>
                         <p className="text-[10px] font-black text-[#23471d] bg-[#23471d]/5 px-5 py-1.5 rounded-full uppercase tracking-[0.2em] mb-8">
-                           Valid from {eventData?.eventDate || "21 - 23 August 2026"}
+                           Valid from {eventData?.eventDate || eventInfo.eventDate}
                         </p>
 
                         {/* Visitor Label Bar (BASED ON IMAGE) */}

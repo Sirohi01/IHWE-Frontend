@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { partnersApi } from "@/lib/api";
 import PartnershipPopup from "@/components/popups/PartnershipPopup";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 import partImage1 from "../assets/partimage1.png";
 import partImage from "../assets/partimagee.webp";  
@@ -65,6 +66,7 @@ const GoldSparkle = ({ style, color = "#fff176" }: { style?: React.CSSProperties
 );
 
 const Partners = () => {
+  const eventInfo = useEventInfo();
   const [partnerGroups, setPartnerGroups] = useState<any[]>([]);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [initialService, setInitialService] = useState<string | null>(null);
@@ -641,8 +643,8 @@ const Partners = () => {
             <div className="flex items-center gap-3">
               <Calendar className="w-9 h-9 text-[#2e7d32]" strokeWidth={1.5} />
               <div className="flex flex-col">
-                <span className="text-[18px] font-black text-[#00153c] leading-none">21 – 23</span>
-                <span className="text-[13px] font-black text-[#2e7d32] uppercase tracking-wider">AUGUST 2026</span>
+                <span className="text-[18px] font-black text-[#00153c] leading-none">{eventInfo.dateRange}</span>
+                <span className="text-[13px] font-black text-[#2e7d32] uppercase tracking-wider">{eventInfo.monthYear}</span>
               </div>
             </div>
 

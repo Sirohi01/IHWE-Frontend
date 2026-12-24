@@ -5,10 +5,12 @@ import {
 import { heroBackgroundApi, SERVER_URL, exhibitorProfileApi } from "@/lib/api";
 
 import heroImgFallback from "../assets/profile.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const ExhibitorProfile = () => {
     const [heroData, setHeroData] = useState<any>(null);
     const [profileData, setProfileData] = useState<any>(null);
+    const eventInfo = useEventInfo();
 
     useEffect(() => {
         const fetchData = async () => {
@@ -75,7 +77,7 @@ const ExhibitorProfile = () => {
                                         <div className="pt-0.5">
                                             <h3 className="text-[8px] font-bold uppercase tracking-[0.3em] text-[#d26019] mb-1">Event Date</h3>
                                             <div className="text-base font-bold text-slate-900 mb-0.5 font-inter leading-tight text-left">
-                                                {profileData?.eventDate || "21 - 23 August 2026"}
+                                                {profileData?.eventDate || eventInfo.eventDate}
                                             </div>
                                             <p className="text-[13px] md:text-sm text-slate-600 leading-relaxed text-left font-inter">
                                                 {profileData?.eventDay || "Friday - Sunday"}

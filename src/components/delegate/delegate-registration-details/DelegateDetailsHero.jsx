@@ -4,7 +4,9 @@ import logo from "@/assets/deligateimage/logoImg.webp";
 import SectionContainer from "@/components/layout/SectionContainer";
 import SingleRegistration from "./SingleRegistration";
 import GroupRegistration from "./GroupRegistration";
+import { useEventInfo } from "@/hooks/useEventInfo";
 const DelegateDetailsHero = () => {
+    const eventInfo = useEventInfo();
     const [delegateType, setDelegateType] = React.useState(null);
     const formRef = React.useRef(null);
 
@@ -74,11 +76,11 @@ const DelegateDetailsHero = () => {
                             <div>
                                 <p className="m-0 text-[#131E0C] font-bold text-[17px] leading-snug"
                                 >
-                                    21 – 23 August 2026
+                                    {eventInfo.eventDate}
                                 </p>
                                 <p className="m-0 text-[#1C2716] text-[14px] font-medium"
                                 >
-                                    Friday – Sunday
+                                    {eventInfo.eventDay}
                                 </p>
                             </div>
                         </div>

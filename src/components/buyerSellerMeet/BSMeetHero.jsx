@@ -2,6 +2,7 @@ import { FaCalendarAlt, FaMapMarkerAlt, FaUserTie } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import SectionContainer from "@/components/layout/SectionContainer";
 import { ArrowRight } from "lucide-react";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // ── Maroon Sparkle component ──
 const MaroonSparkle = ({ style }) => (
@@ -24,6 +25,7 @@ const MaroonSparkle = ({ style }) => (
 
 const BSMeetHero = () => {
     const navigate = useNavigate();
+    const eventInfo = useEventInfo();
 
     return (
         <div
@@ -178,7 +180,7 @@ const BSMeetHero = () => {
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center overflow-hidden rounded-xl mt-4 md:mt-5 border-2 border-[#c8d8b0] bg-[#edf2e4] w-full sm:w-fit shadow-md">
                             <div className="flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-2.5 text-xs sm:text-[14px] font-bold text-[#1a3d20] uppercase whitespace-nowrap justify-center sm:justify-start">
                                 <FaCalendarAlt size={16} className="text-green-700 shrink-0" />
-                                21 - 23 AUGUST 2026
+                                {eventInfo.eventDateUpper}
                             </div>
 
                             <div className="hidden sm:block w-[1.5px] h-8 bg-[#c0d4a8]" />

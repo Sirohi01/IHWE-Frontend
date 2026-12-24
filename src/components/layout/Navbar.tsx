@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import { settingsApi, analyticsApi, SERVER_URL } from "@/lib/api";
 import MsmeHeroLogo from "./MsmeHeroLogo";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -105,6 +106,7 @@ const Navbar = ({ onRegisterVisit }: NavbarProps) => {
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const [settings, setSettings] = useState<any>(null);
   const location = useLocation();
+  const eventInfo = useEventInfo();
 
   useEffect(() => {
     const fetchSettings = async () => {
@@ -159,7 +161,7 @@ const Navbar = ({ onRegisterVisit }: NavbarProps) => {
                 ) : (
                   <div className="flex flex-col">
                     <span className="text-xl font-black text-[#23471d] leading-none">IHWE</span>
-                    <span className="text-[10px] font-bold text-[#d26019] tracking-widest uppercase">EXPO 2026</span>
+                    <span className="text-[10px] font-bold text-[#d26019] tracking-widest uppercase">EXPO {eventInfo.year}</span>
                   </div>
                 )}
               </Link>
@@ -168,7 +170,7 @@ const Navbar = ({ onRegisterVisit }: NavbarProps) => {
                   <span className="text-[7px] font-bold text-slate-400 uppercase tracking-widest">Venue & Date</span>
                   <div className="flex items-center gap-1">
                     <CalendarDays className="w-2.5 h-2.5 text-[#23471d] flex-shrink-0" />
-                    <span className="text-[9px] font-bold text-slate-800 whitespace-nowrap">21 – 23 August</span>
+                    <span className="text-[9px] font-bold text-slate-800 whitespace-nowrap">{eventInfo.shortDate}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <MapPin className="w-2.5 h-2.5 text-[#d26019] flex-shrink-0" />
@@ -461,7 +463,7 @@ const Navbar = ({ onRegisterVisit }: NavbarProps) => {
                   </div>
                   <div>
                     <div className="text-[8px] font-semibold text-[#d26019] uppercase tracking-wider">Event Date</div>
-                    <div className="text-[12px] font-bold text-slate-900 leading-tight whitespace-nowrap">21 – 23 Aug 2026</div>
+                    <div className="text-[12px] font-bold text-slate-900 leading-tight whitespace-nowrap">{eventInfo.shortDate}</div>
                   </div>
                 </div>
 

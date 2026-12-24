@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { featuredServicesApi, serviceDetailApi, SERVER_URL } from "@/lib/api";
 import { sanitizeHtml } from "@/utils/sanitizeHtml";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const ICONS_MAP: Record<string, any> = {
     ShieldCheck, Activity, Box, Monitor, Microscope, Leaf, Plane, Beaker,
@@ -21,6 +22,7 @@ const IconComponent = ({ name, ...props }: { name: string;[key: string]: any }) 
 
 const IndustryZoneDetail = () => {
     const { id: idOrSlug } = useParams();
+    const eventInfo = useEventInfo();
     const [zone, setZone] = useState<any>(null);
     const [detail, setDetail] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -256,7 +258,7 @@ const IndustryZoneDetail = () => {
                                             </div>
                                             <div>
                                                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Event Dates</p>
-                                                <p className="text-slate-900 font-bold text-sm">21-23 AUGUST 2026</p>
+                                                <p className="text-slate-900 font-bold text-sm">{eventInfo.eventDateUpper}</p>
                                             </div>
                                         </div>
 

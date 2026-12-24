@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { exhibitorTestimonialsApi, settingsApi, SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // Assets
 import exhibitBg from "@/assets/exhibitbg.webp";
@@ -252,6 +253,7 @@ const ExhibitorTestimonialCard = ({ item, expandedCardId, setExpandedCardId, ind
 };
 
 const WhyExhibit = () => {
+  const eventInfo = useEventInfo();
   const [expandedCardId, setExpandedCardId] = useState<number | null>(null);
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [testimonialHeading, setTestimonialHeading] = useState("What Our Exhibitors Say");
@@ -638,8 +640,8 @@ const WhyExhibit = () => {
                 <div className="flex items-center lg:items-start gap-2.5">
                   <Calendar className="text-[#0e174f] shrink-0" size={26} strokeWidth={1.5} />
                   <div className="flex flex-col">
-                    <h3 className="text-lg md:text-xl font-black text-[#0e174f] leading-none m-0 p-0">21 – 23</h3>
-                    <span className="text-[10px] font-bold text-[#0e174f] uppercase tracking-wide mt-0.5 m-0 p-0">AUGUST 2026</span>
+                    <h3 className="text-lg md:text-xl font-black text-[#0e174f] leading-none m-0 p-0">{eventInfo.dateRange}</h3>
+                    <span className="text-[10px] font-bold text-[#0e174f] uppercase tracking-wide mt-0.5 m-0 p-0">{eventInfo.monthYear}</span>
                   </div>
                 </div>
 

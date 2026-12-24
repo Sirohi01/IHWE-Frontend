@@ -1,7 +1,9 @@
 import React from "react";
 import { Users, FileText, UserCheck, Globe, Calendar, MapPin } from "lucide-react";
 import delegateBg from "@/assets/deligateimage/uoi.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 const DelegateHero: React.FC = () => {
+  const eventInfo = useEventInfo();
   const stats = [
     { label: "Expert Speakers", value: "150+", icon: <UserCheck className="w-8 h-8" /> },
     { label: "Power-Packed Sessions", value: "18", icon: <FileText className="w-8 h-8" /> },
@@ -48,7 +50,7 @@ const DelegateHero: React.FC = () => {
                 <Calendar className="w-6 h-6 text-white" strokeWidth={1.5} />
               </div>
               <div className="text-white text-left">
-                <h4 className="text-[17px] font-bold leading-snug">21 – 23 August 2026</h4>
+                <h4 className="text-[17px] font-bold leading-snug">{eventInfo.eventDate}</h4>
                 <p className="text-[13px] font-medium text-white/70">Thursday – Saturday</p>
               </div>
             </div>

@@ -19,6 +19,7 @@ import buy1 from '@/assets/h1.webp';
 import buy2 from '@/assets/h2.webp';
 import buy3 from '@/assets/h3.webp';
 import buy4 from '@/assets/h4.webp';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 // ── Maroon Sparkle component ──
 const MaroonSparkle = ({ style }: { style?: React.CSSProperties }) => (
@@ -69,6 +70,7 @@ const StatCounter = ({ value }: { value: string }) => {
 };
 
 const BuyerSellerMeet = () => {
+  const eventInfo = useEventInfo();
   return (
     <section
       className="relative w-full bg-cover bg-center overflow-hidden"
@@ -321,7 +323,7 @@ const BuyerSellerMeet = () => {
           <div className="flex items-center gap-1.5 md:gap-2 text-white">
             <Calendar size={12} className="md:w-[14px] md:h-[14px] text-[#4ade80]" />
             <span className="font-bold tracking-wider text-[8.5px] sm:text-[10px] md:text-[11.5px] whitespace-nowrap">
-              21 – 23 AUGUST 2026
+              {eventInfo.eventDateUpper}
             </span>
           </div>
           <div className="w-px h-4 md:h-5 bg-white/20 shrink-0" />

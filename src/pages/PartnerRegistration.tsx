@@ -16,6 +16,7 @@ import Swal from "sweetalert2";
 import heroImg from "@/assets/partnerRegistration/new.webp";
 import MiddleImage from "@/assets/partnerRegistration/MiddleImage.webp";
 import BottomImage from "@/assets/partnerRegistration/BottomImage.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 
 
@@ -89,6 +90,7 @@ const initialForm = {
 };
 
 const PartnerRegistration = () => {
+    const eventInfo = useEventInfo();
     const [form, setForm] = useState(initialForm);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [loading, setLoading] = useState(false);
@@ -1035,7 +1037,7 @@ const PartnerRegistration = () => {
                                             <h3 className="text-[18px] font-semibold uppercase tracking-widest mb-6 text-white drop-shadow-md">About IHWE 2026</h3>
                                             <div className="space-y-5">
                                                 {[
-                                                    { icon: Calendar, label: "21 – 23 AUGUST 2026" },
+                                                    { icon: Calendar, label: eventInfo.eventDateUpper },
                                                     { icon: MapPin, label: "PRAGATI MAIDAN, NEW DELHI, INDIA" },
                                                     { icon: Users, label: "8,000+ VISITORS EXPECTED" },
                                                     { icon: ShieldCheck, label: "UNDER THE PMS SCHEME, APPROVED BY MSME" },
@@ -1138,7 +1140,7 @@ const PartnerRegistration = () => {
                             </div>
                             <div>
                                 <p className="text-[9px] font-bold text-[#4ade80] uppercase tracking-[0.15em]">Event Dates</p>
-                                <p className="text-[12px] font-bold text-white">21 – 23 AUGUST 2026</p>
+                                <p className="text-[12px] font-bold text-white">{eventInfo.eventDateUpper}</p>
                                 <p className="text-[9px] font-medium text-white/50">(Tentative)</p>
                             </div>
                         </div>

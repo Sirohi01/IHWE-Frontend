@@ -1,5 +1,6 @@
 import React from 'react';
 import { CheckCircle2, TrendingUp, Globe, Landmark, Calendar, MapPin } from 'lucide-react';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 // ── Sparkle Component (Same as BrochurePopUp) ──
 const Sparkle = ({ style, color = '#fff176' }) => (
@@ -21,6 +22,7 @@ const Sparkle = ({ style, color = '#fff176' }) => (
 );
 
 const MPSchemeHero = ({ onApplyClick }) => {
+    const eventInfo = useEventInfo();
     return (
         <div
             className="w-full relative flex aspect-[0.75/1] sm:aspect-[16/9] md:aspect-[21/9] lg:aspect-[16/7] min-h-[380px] md:min-h-[420px] lg:min-h-[480px] bg-[url('/mpscheme/bg2.webp')] bg-cover bg-center bg-no-repeat font-['Barlow',sans-serif] overflow-visible z-10"
@@ -154,8 +156,8 @@ const MPSchemeHero = ({ onApplyClick }) => {
                                         <Calendar size={20} className="text-[#8cc63f] shrink-0" strokeWidth={2} />
                                     </div>
                                     <div className="flex flex-col">
-                                        <span className="text-[20px] lg:text-[22px] font-black text-white leading-none">21 – 23</span>
-                                        <span className="text-[9px] lg:text-[10px] font-bold tracking-widest text-[#fbbf24] uppercase mt-0.5">August 2026</span>
+                                        <span className="text-[20px] lg:text-[22px] font-black text-white leading-none">{eventInfo.dateRange}</span>
+                                        <span className="text-[9px] lg:text-[10px] font-bold tracking-widest text-[#fbbf24] uppercase mt-0.5">{eventInfo.monthYearTitle}</span>
                                     </div>
                                 </div>
 

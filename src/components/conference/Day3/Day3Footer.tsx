@@ -10,8 +10,10 @@ import {
   Youtube
 } from "lucide-react";
 import { socialMediaApi } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const Day3Footer: React.FC = () => {
+  const eventInfo = useEventInfo();
   const [socialLinks, setSocialLinks] = useState({
     facebook: "https://www.facebook.com/namogangewellness.event",
     instagram: "https://instagram.com",
@@ -54,7 +56,7 @@ const Day3Footer: React.FC = () => {
                 <Calendar className="w-6 h-6" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[14px] font-black text-[#0B2C66] uppercase">23 AUGUST 2026</span>
+                <span className="text-[14px] font-black text-[#0B2C66] uppercase">{eventInfo.day3Date}</span>
                 <span className="text-[12px] font-bold text-[#5F6B7A]">(Day 3)</span>
               </div>
             </div>

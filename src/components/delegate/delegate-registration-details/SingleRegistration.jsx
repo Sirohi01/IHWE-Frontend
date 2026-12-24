@@ -5,8 +5,10 @@ import leftImg from "@/assets/deligateimage/left.webp";
 import BottomData from "./BottomData";
 import { Link } from "react-router-dom";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const SingleRegistration = () => {
+    const eventInfo = useEventInfo();
     return (
         <div className="bg-[#FAFBF6]">
             <SectionContainer>
@@ -31,8 +33,8 @@ const SingleRegistration = () => {
                                     <Calendar size={18} className="text-[#1a5c1a]" />
                                 </div>
                                 <div>
-                                    <p className="font-semibold text-sm text-[#1a5c1a] ">21 – 23 August 2026</p>
-                                    <p className="text-sm  font-medium text-[#1a5c1a]">Friday – Sunday</p>
+                                    <p className="font-semibold text-sm text-[#1a5c1a] ">{eventInfo.eventDate}</p>
+                                    <p className="text-sm  font-medium text-[#1a5c1a]">{eventInfo.eventDay}</p>
                                 </div>
                             </div>
 

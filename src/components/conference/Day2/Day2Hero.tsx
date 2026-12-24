@@ -2,8 +2,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Mic, ChevronRight, Home, Users, Share2, Lightbulb } from "lucide-react";
 import amanImage from "../../../assets/dayimagesarogyasangosti/nista1.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const Day2Hero: React.FC = () => {
+  const eventInfo = useEventInfo();
   return (
     <section className="relative min-h-[750px] lg:min-h-[680px] flex items-center overflow-hidden font-sans">
 
@@ -39,7 +41,7 @@ const Day2Hero: React.FC = () => {
               Day 2
             </span>
             <span className="px-5 py-1.5 bg-white text-[#0B2C66] text-[13px] font-black rounded-full uppercase tracking-widest border-2 border-[#0B2C66] shadow-sm">
-              22 August 2026
+              {eventInfo.day2Date}
             </span>
           </div>
 

@@ -12,9 +12,12 @@ import {
 } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState } from "react";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 export default function DayAgendaSection({ data, dayTitle, dayNumber }: { data?: any; dayTitle?: string; dayNumber?: number }) {
   const agenda = data.agenda;
+  const eventInfo = useEventInfo();
+  const fallbackDayDate = dayNumber === 2 ? eventInfo.day2Date : dayNumber === 3 ? eventInfo.day3Date : eventInfo.day1Date;
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: "start" });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
@@ -49,7 +52,7 @@ export default function DayAgendaSection({ data, dayTitle, dayNumber }: { data?:
         <div className="rounded-2xl border bg-white p-4 shadow-sm max-h-[430px] flex flex-col">
           <div className="text-center mb-4 shrink-0">
             <h2 className="text-lg font-bold text-green-700">
-              {agenda.title || `DAY ${dayNumber} AGENDA — 21 AUGUST 2026`}
+              {agenda.title || `DAY ${dayNumber} AGENDA — ${fallbackDayDate}`}
             </h2>
             <p className="text-[11px]">
               {agenda.subtitle || `6 Insightful Sessions | 1 Powerful Day`}

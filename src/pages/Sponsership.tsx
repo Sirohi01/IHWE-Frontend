@@ -6,6 +6,7 @@ import "react-lazy-load-image-component/src/effects/blur.css";
 import { ShieldCheck, Download, PhoneCall, Mail, Globe, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { API_URL, otpApi, sponsorComparisonApi, SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 const DEFAULT_SPONSOR_CARDS = [
   {
     title: "TITLE SPONSOR",
@@ -132,6 +133,7 @@ const StatCounter = ({ value }) => {
 };
 
 const Sponsership = () => {
+    const eventInfo = useEventInfo();
     const [activeMobileTab, setActiveMobileTab] = useState(0);
     const [sponsorCards, setSponsorCards] = useState<any[]>(DEFAULT_SPONSOR_CARDS);
     const [comparisonData, setComparisonData] = useState<any[]>(DEFAULT_COMPARISON_DATA);
@@ -432,7 +434,7 @@ const Sponsership = () => {
                 <div className="lg:absolute lg:bottom-[-40px] lg:right-0 bg-[#032C69] text-white rounded-[24px] px-4 py-4 shadow-[0_20px_50px_rgba(0,0,0,0.25)] w-[340px] z-30 mx-auto lg:mx-0">
                   {[
                     {
-                      label: "21 – 23 August 2026",
+                      label: eventInfo.eventDate,
                       icon: "/images/partnership/blue-calender.webp",
                     },
                     {

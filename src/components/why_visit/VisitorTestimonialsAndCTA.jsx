@@ -1,5 +1,6 @@
 import React from 'react';
 import SectionContainer from '../layout/SectionContainer';
+import { useEventInfo } from '@/hooks/useEventInfo';
 
 const testimonials = [
     {
@@ -19,15 +20,15 @@ const testimonials = [
     }
 ];
 
-const eventDetails = [
-    { icon: "/whyVisit/footer_calendar.svg", label: "21 - 23 AUGUST 2026" },
-    { icon: "/whyVisit/footer_map.svg", label: "PRAGATI MAIDAN,\nNEW DELHI, INDIA" },
-    { icon: "/whyVisit/footer_globe.svg", label: "www.ihwe.in", href: "https://www.ihwe.in", target: "_blank" },
-    { icon: "/whyVisit/footer_mail.svg", label: "info@ihwe.in", href: "mailto:info@ihwe.in" },
-    { icon: "/whyVisit/footer_phone.svg", label: "+91-9654900525", href: "tel:+919654900525" }
-];
-
 const VisitorTestimonialsAndCTA = () => {
+    const eventInfo = useEventInfo();
+    const eventDetails = [
+        { icon: "/whyVisit/footer_calendar.svg", label: eventInfo.eventDateUpper },
+        { icon: "/whyVisit/footer_map.svg", label: "PRAGATI MAIDAN,\nNEW DELHI, INDIA" },
+        { icon: "/whyVisit/footer_globe.svg", label: "www.ihwe.in", href: "https://www.ihwe.in", target: "_blank" },
+        { icon: "/whyVisit/footer_mail.svg", label: "info@ihwe.in", href: "mailto:info@ihwe.in" },
+        { icon: "/whyVisit/footer_phone.svg", label: "+91-9654900525", href: "tel:+919654900525" }
+    ];
     const handleRegister = () => {
         window.open('/visitor-registration', '_blank');
     };

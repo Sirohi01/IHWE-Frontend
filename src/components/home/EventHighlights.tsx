@@ -3,6 +3,7 @@ import { Calendar, MapPin, Clock, ArrowRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { eventHighlightsApi, SERVER_URL } from "@/lib/api";
+import { parseEventDateInfo } from "@/hooks/useEventInfo";
 
 const EventCountdown = ({ targetDateString }: { targetDateString?: string }) => {
     const [timeLeft, setTimeLeft] = useState({
@@ -13,8 +14,8 @@ const EventCountdown = ({ targetDateString }: { targetDateString?: string }) => 
     });
 
     useEffect(() => {
-        // Use the provided targetDateString or default to August 21, 2026
-        const targetDate = targetDateString ? new Date(targetDateString) : new Date("2026-08-21T00:00:00");
+        // Use the provided targetDateString or default to parsed event info
+        const targetDate = targetDateString ? new Date(targetDateString) : new Date(parseEventDateInfo().countdownIso);
 
         const timer = setInterval(() => {
             const now = new Date();

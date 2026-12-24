@@ -9,6 +9,7 @@ import { heroBackgroundApi, travelAccommodationApi, SERVER_URL } from "@/lib/api
 import { sanitizeMapIframe } from "@/utils/sanitizeHtml";
 
 import heroImgFallback from "../assets/travel.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const ICONS_MAP: Record<string, any> = {
     Car, Train, Plane, MapPin, MapPinned, Info, Bus: Car, Metro: Train
@@ -20,6 +21,7 @@ const IconComponent = ({ name, ...props }: { name: string; [key: string]: any })
 };
 
 const TravelAccommodation = () => {
+    const eventInfo = useEventInfo();
     const [heroData, setHeroData] = useState<any>(null);
     const [data, setData] = useState<any>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -116,8 +118,8 @@ const TravelAccommodation = () => {
                                 </div>
                                 <div className="pt-0.5">
                                     <h4 className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#d26019] mb-1">Mark Your Calendar</h4>
-                                    <div className="text-base font-bold text-slate-900 mb-0.5 font-inter leading-tight">21 - 23 August 2026</div>
-                                    <p className="text-[13px] text-slate-600 leading-relaxed">Friday - Sunday</p>
+                                    <div className="text-base font-bold text-slate-900 mb-0.5 font-inter leading-tight">{eventInfo.eventDate}</div>
+                                    <p className="text-[13px] text-slate-600 leading-relaxed">{eventInfo.eventDay}</p>
                                 </div>
                             </div>
 

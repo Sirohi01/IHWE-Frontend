@@ -9,6 +9,7 @@ import day2 from "../../assets/confrencetrack/compressed_day2.webp";
 import day3 from "../../assets/confrencetrack/compressed_day3.webp";
 
 import { conferenceTrackApi, SERVER_URL } from "@/lib/api";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const ICON_MAP: { [key: string]: React.ReactNode } = {
   Lightbulb: <Lightbulb className="w-10 h-10 text-white" />,
@@ -23,6 +24,7 @@ interface MainConferencesProps {
 const MainConferences: React.FC<MainConferencesProps> = ({ isModal = false }) => {
   const [tracks, setTracks] = React.useState<any[]>([]);
   const [loading, setLoading] = React.useState(true);
+  const eventInfo = useEventInfo();
 
   React.useEffect(() => {
     const fetchTracks = async () => {
@@ -47,7 +49,7 @@ const MainConferences: React.FC<MainConferencesProps> = ({ isModal = false }) =>
   })) : [
     {
       day: "DAY 1",
-      date: "21 AUGUST 2026",
+      date: eventInfo.day1Date,
       title: "HEALTHCARE INNOVATION SUMMIT",
       sessions: [
         "Smart Hospitals & Digital Transformation",
@@ -63,7 +65,7 @@ const MainConferences: React.FC<MainConferencesProps> = ({ isModal = false }) =>
     },
     {
       day: "DAY 2",
-      date: "22 AUGUST 2026",
+      date: eventInfo.day2Date,
       title: "GLOBAL WELLNESS LEADERSHIP FORUM",
       sessions: [
         "Wellness Economy & Global Opportunities",
@@ -79,7 +81,7 @@ const MainConferences: React.FC<MainConferencesProps> = ({ isModal = false }) =>
     },
     {
       day: "DAY 3",
-      date: "23 AUGUST 2026",
+      date: eventInfo.day3Date,
       title: "WELLNESS & AYUSH LEADERSHIP FORUM",
       sessions: [
         "Ayurveda & Traditional Wisdom",

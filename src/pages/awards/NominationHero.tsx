@@ -3,8 +3,10 @@ import awardsLogo from "../../assets/new.webp";
 import nominationHeroImg from "../../assets/nomination7.webp";
 
 import { MapPin, Calendar, Star } from "lucide-react";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const NominationHero = () => {
+  const eventInfo = useEventInfo();
   const jakartaFont = { fontFamily: "'Plus Jakarta Sans', sans-serif" };
   const darkYellow = "#a67c00";
   const navyColor = "#0a2e5c";
@@ -68,7 +70,7 @@ const NominationHero = () => {
             <div className="flex flex-wrap items-center gap-6">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5" style={{ color: greenColor }} />
-                <span className="font-bold text-[13px] uppercase" style={{ color: navyColor }}>21-23 AUGUST 2026</span>
+                <span className="font-bold text-[13px] uppercase" style={{ color: navyColor }}>{eventInfo.eventDateUpper}</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-5 h-5" style={{ color: greenColor }} />

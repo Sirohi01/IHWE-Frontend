@@ -10,6 +10,7 @@ import { useLocation } from "react-router-dom";
 import { settingsApi, socialMediaApi, SERVER_URL, brochureLeadApi } from "@/lib/api";
 import { toast } from "sonner";
 import BrochurePopUp from "./BrochurePopUp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const participationCards = [
   {
@@ -125,6 +126,7 @@ const BrochureDownloadPopup: React.FC = () => {
   const [showPopUpConfig, setShowPopUpConfig] = useState(true);
   const [popUpDelayConfig, setPopUpDelayConfig] = useState(7);
   const location = useLocation();
+  const eventInfo = useEventInfo();
 
   useEffect(() => {
     const fetchSettings = async () => {
@@ -272,7 +274,7 @@ const BrochureDownloadPopup: React.FC = () => {
                     <motion.h2 variants={itemVariants} className="text-[15px] md:text-[17px] font-extrabold text-[#134698] leading-[1.1] tracking-tight">
                       INTERNATIONAL <br />
                       HEALTH & WELLNESS <br />
-                      <span className="text-emerald-600">EXPO 2026</span>
+                      <span className="text-emerald-600">EXPO {eventInfo.year}</span>
                     </motion.h2>
                   </div>
 
@@ -286,7 +288,7 @@ const BrochureDownloadPopup: React.FC = () => {
                         <Calendar size={12} className="md:w-[14px] md:h-[14px]" />
                       </div>
                       <div>
-                        <p className="text-[9px] md:text-[10px] font-bold text-slate-900 leading-tight">21-23 AUG 2026</p>
+                        <p className="text-[9px] md:text-[10px] font-bold text-slate-900 leading-tight">{eventInfo.shortDateUpper}</p>
                         <p className="text-[7px] md:text-[8px] text-slate-400 font-bold uppercase">Fri - Sun</p>
                       </div>
                     </motion.div>

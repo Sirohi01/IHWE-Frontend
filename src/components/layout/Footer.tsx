@@ -22,6 +22,7 @@ import {
 import { useState, useEffect, useRef } from "react";
 import { settingsApi, SERVER_URL } from "@/lib/api";
 import { motion } from "framer-motion";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 // Sparkle component
 const Sparkle = ({ style }: { style?: React.CSSProperties }) => (
@@ -102,6 +103,7 @@ const FooterCounter = ({
 
 const Footer = () => {
   const [settings, setSettings] = useState<any>(null);
+  const eventInfo = useEventInfo();
 
   useEffect(() => {
     const fetchSettings = async () => {
@@ -389,7 +391,7 @@ const Footer = () => {
                   <Calendar className="w-3.5 h-3.5 text-[#F3B71B]" />
                 </div>
                 <p className="text-[12px] font-semibold text-white pt-0.5">
-                  21 – 23 AUGUST 2026
+                  {eventInfo.eventDateUpper}
                 </p>
               </div>
               <div className="flex items-start gap-2.5">

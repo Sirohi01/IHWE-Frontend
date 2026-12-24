@@ -15,8 +15,11 @@ import {
 } from "lucide-react";
 import { SERVER_URL } from "@/lib/api";
 import amanImage from "../../../assets/day/day1-banner.webp";
+import { useEventInfo } from "@/hooks/useEventInfo";
 
 const Day1Hero: React.FC<{ data?: any, defaultImage?: string, currentDay: number }> = ({ data, defaultImage, currentDay }) => {
+  const eventInfo = useEventInfo();
+  const fallbackDayDate = currentDay === 2 ? eventInfo.day2Date : currentDay === 3 ? eventInfo.day3Date : eventInfo.day1Date;
   const icons = [<ShieldCheck className="h-5 w-5 text-[#2F8D3A]" />, <BadgeCheck className="h-5 w-5 text-[#2F8D3A]" />, <Zap className="h-5 w-5 text-[#2F8D3A]" />, <Brain className="h-5 w-5 text-[#2F8D3A]" />]
   return (
     <>
@@ -50,7 +53,7 @@ const Day1Hero: React.FC<{ data?: any, defaultImage?: string, currentDay: number
 
                 <span className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-[11px] font-semibold text-gray-700">
                   <Calendar className="h-3.5 w-3.5 text-[#2F8D3A]" />
-                  {data.date || '21 AUGUST 2026'}
+                  {data.date || fallbackDayDate}
                 </span>
               </div>
 
